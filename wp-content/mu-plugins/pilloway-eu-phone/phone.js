@@ -35,7 +35,7 @@
         neutral.setAttribute('aria-hidden', 'true');
         const arrow = document.createElement('span');
         arrow.setAttribute('aria-hidden', 'true');
-        arrow.textContent = '⌄';
+        arrow.className = 'pw-phone-chevron';
         const select = document.createElement('input');
         select.type = 'hidden';
         select.name = quick ? 'phone_region' : 'pilloway_phone_region';

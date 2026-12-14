@@ -44,6 +44,37 @@
     cursor: pointer;
 }
 
+.pw-phone-field .pw-phone-country {
+    justify-content: center;
+    gap: .5rem;
+    min-width: 3.25rem;
+    padding-inline: .55rem;
+    border-inline-end: 1px solid #d3ded7;
+    border-start-start-radius: 3px;
+    border-end-start-radius: 3px;
+    background: #f1f6f2;
+}
+
+.pw-phone-field .pw-phone-country:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    background: #e1eee5;
+}
+
+.pw-phone-chevron {
+    display: block;
+    box-sizing: border-box;
+    width: .56rem;
+    height: .56rem;
+    margin-block-start: -.2rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.pw-phone-country[aria-expanded="true"] .pw-phone-chevron {
+    margin-block-start: .2rem;
+    transform: rotate(225deg);
+}
+
 .pw-phone-field img {
     display: block;
     width: 20px;
