@@ -61,7 +61,7 @@ final class Pilloway_Quick_Checkout {
 			if ( 'style' === $type ) {
 				wp_enqueue_style( 'pilloway-quick-checkout', $url, [], $version );
 			} else {
-				wp_enqueue_script( 'pilloway-quick-checkout', $url, [], $version, true );
+				wp_enqueue_script( 'pilloway-quick-checkout', $url, [ 'pilloway-eu-phone' ], $version, true );
 			}
 		}
 		wp_localize_script( 'pilloway-quick-checkout', 'pillowayQuickCheckout', [
@@ -69,7 +69,7 @@ final class Pilloway_Quick_Checkout {
 			'preview' => WC_AJAX::get_endpoint( 'pilloway_quick_preview' ),
 			'submit'  => WC_AJAX::get_endpoint( 'pilloway_quick_submit' ),
 			'privacy' => get_privacy_policy_url(),
-			'labels'  => self::labels(),
+			'labels'  => array_replace( self::labels(), [ 'phone_error' => pilloway_eu_phone_copy()['error'] ] ),
 		] );
 	}
 
@@ -206,12 +206,12 @@ final class Pilloway_Quick_Checkout {
 			return [ 'error' => 'changed', 'status' => 409 ];
 		}
 		$name = self::field( 'name' );
-		$phone = preg_replace( '/[\s().-]+/u', '', self::field( 'phone' ) );
+		$phone = pilloway_eu_phone_normalize( self::field( 'phone' ), self::field( 'phone_region' ) );
 		$contact = self::field( 'contact' );
 		if ( '' === $name || mb_strlen( $name ) > 100 || mb_strlen( $contact ) > 150 ) {
 			return [ 'error' => 'invalid', 'status' => 422 ];
 		}
-		if ( ! preg_match( '/^(?:\+|00)?[0-9]{7,15}$/D', $phone ) || preg_match( '/^(?:\+|00)?(\d)\1+$/D', $phone ) ) {
+		if ( '' === $phone ) {
 			return [ 'error' => 'phone_error', 'status' => 422 ];
 		}
 		$rate_key = 'pilloway_qc_' . substr( hash_hmac( 'sha256', WC_Geolocation::get_ip_address(), wp_salt( 'nonce' ) ), 0, 35 );
@@ -254,7 +254,7 @@ final class Pilloway_Quick_Checkout {
 		$order->set_prices_include_tax( wc_prices_include_tax() );
 		$order->set_customer_id( get_current_user_id() );
 		$order->set_billing_first_name( $name );
-		$order->set_billing_phone( str_starts_with( $phone, '00' ) ? '+' . substr( $phone, 2 ) : $phone );
+		$order->set_billing_phone( $phone );
 		$order->set_discount_total( $cart->get_discount_total() );
 		$order->set_discount_tax( $cart->get_discount_tax() );
 		foreach ( [

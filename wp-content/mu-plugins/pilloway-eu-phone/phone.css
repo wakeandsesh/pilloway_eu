@@ -1,0 +1,58 @@
+.pw-phone-field {
+    display: flex;
+    align-items: stretch;
+    gap: .5rem;
+}
+
+.pw-phone-field > input[type="tel"] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.pw-phone-country {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: .35rem;
+    padding: 0 .5rem;
+    border: 1px solid #8a948d;
+    border-radius: .4rem;
+    background: #fff;
+    color: #22382b;
+    white-space: nowrap;
+}
+
+.pw-phone-country:focus-within {
+    outline: 2px solid #28584a;
+    outline-offset: 2px;
+}
+
+.pw-phone-country select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.pw-phone-country img {
+    display: block;
+    width: 20px;
+    height: 15px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px #0002;
+}
+
+.pw-phone-country img[hidden] {
+    display: none;
+}
+
+.pw-phone-hint {
+    display: block;
+    margin-top: .3rem;
+    font-size: .85em;
+    font-weight: 400;
+}

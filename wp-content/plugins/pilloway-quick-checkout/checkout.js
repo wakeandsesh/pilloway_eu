@@ -85,6 +85,15 @@
             const input = element('input');
             Object.assign(input, { name: key, type, maxLength: max, autocomplete: auto, required: key !== 'contact' });
             if (key === 'contact') input.placeholder = labels.placeholder;
+            if (key === 'phone') {
+                input.id = 'pilloway-qc-phone';
+                label.htmlFor = input.id;
+                const group = element('div');
+                group.append(label, input);
+                form.append(group);
+                window.pillowayEuPhone?.attach(input);
+                continue;
+            }
             label.append(input);
             form.append(label);
         }
