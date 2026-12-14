@@ -19,25 +19,35 @@
     function attach(input) {
         if (!input || states.has(input)) return;
         const quick = input.name === 'phone';
-        const initialCountry = quick ? '' : document.querySelector('#billing_country')?.value;
+        const defaults = { uk: 'UA', ru: 'UA', en: 'GB', pl: 'PL', fr: 'FR', de: 'DE' };
+        const delivery = quick ? '' : document.querySelector('#billing_country')?.value;
+        const initial = regions[delivery] ? delivery : defaults[lang] || 'GB';
         const wrapper = document.createElement('div');
         wrapper.className = 'pw-phone-field';
-        const picker = document.createElement('div');
+        const picker = document.createElement('button');
+        picker.type = 'button';
         picker.className = 'pw-phone-country';
+        picker.setAttribute('aria-expanded', 'false');
         const flag = document.createElement('img');
         flag.alt = '';
         flag.width = 20;
         flag.height = 15;
-        const code = document.createElement('span');
-        code.setAttribute('aria-hidden', 'true');
+        const neutral = document.createElement('span');
+        neutral.textContent = '+';
+        neutral.setAttribute('aria-hidden', 'true');
         const arrow = document.createElement('span');
         arrow.setAttribute('aria-hidden', 'true');
         arrow.textContent = '⌄';
-        const select = document.createElement('select');
+        const select = document.createElement('input');
+        select.type = 'hidden';
         select.name = quick ? 'phone_region' : 'pilloway_phone_region';
-        select.setAttribute('aria-label', copy.countryLabel);
-        select.add(new Option(copy.international, ''));
-        ordered.forEach(({ region, code, name }) => select.add(new Option(name + ' (+' + code + ')', region)));
+        const menu = document.createElement('div');
+        menu.className = 'pw-phone-options';
+        menu.hidden = true;
+        menu.id = (input.id || 'pilloway-quick-phone') + '-countries';
+        menu.setAttribute('role', 'group');
+        menu.setAttribute('aria-label', copy.countryLabel);
+        picker.setAttribute('aria-controls', menu.id);
 
         const hint = document.createElement('small');
         hint.className = 'pw-phone-hint';
@@ -45,33 +55,92 @@
         hint.textContent = quick ? copy.quick : copy.delivery;
         input.after(hint);
         input.before(wrapper);
-        picker.append(flag, code, arrow, select);
-        wrapper.append(picker, input);
+        picker.append(flag, neutral, arrow);
+        wrapper.append(picker, input, select, menu);
         input.type = 'tel';
         input.autocomplete = 'tel';
         input.inputMode = 'tel';
-        input.removeAttribute('maxlength');
+        input.removeAttribute('placeholder');
         input.maxLength = 64;
         input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), hint.id].filter(Boolean).join(' '));
 
-        const state = { select, automatic: true, update: null };
+        const state = { select, automatic: true, code: '', update: null };
         states.set(input, state);
 
-        function update(region) {
+        function update(region, insertCode = false) {
             const data = regions[region];
             select.value = data ? region : '';
-            code.textContent = data ? '+' + data.code : '+…';
+            state.code = data ? '+' + data.code : '';
             flag.hidden = !data;
+            neutral.hidden = Boolean(data);
             if (data) flag.src = flags + region.toLowerCase() + '.svg';
-            picker.title = select.selectedOptions[0].text;
+            const name = data ? names?.of(region) || data.name : copy.international;
+            picker.setAttribute('aria-label', copy.countryLabel + ': ' + name + ' ' + state.code);
+            if (insertCode && data) input.value = state.code + ' ';
         }
         state.update = update;
-        update(internationalRegion(input.value) ?? initialCountry);
+        update(internationalRegion(input.value) ?? initial, !input.value.trim());
 
-        select.addEventListener('change', () => {
-            state.automatic = false;
-            update(select.value);
-            input.setCustomValidity('');
+        function close(restoreFocus = false) {
+            menu.hidden = true;
+            picker.setAttribute('aria-expanded', 'false');
+            if (restoreFocus) picker.focus();
+        }
+
+        picker.addEventListener('click', () => {
+            if (!menu.hidden) {
+                close();
+                return;
+            }
+            if (!menu.childElementCount) {
+                ordered.forEach(({ region, code, name }) => {
+                    const option = document.createElement('button');
+                    option.type = 'button';
+                    option.dataset.region = region;
+                    option.setAttribute('aria-label', name + ' +' + code);
+                    const icon = document.createElement('img');
+                    icon.alt = '';
+                    icon.src = flags + region.toLowerCase() + '.svg';
+                    option.append(icon, document.createTextNode('+' + code));
+                    option.addEventListener('click', () => {
+                        state.automatic = false;
+                        const current = input.value.trim();
+                        const previous = state.code;
+                        const national = previous && current.startsWith(previous)
+                            ? current.slice(previous.length).trimStart()
+                            : (/^(?:\+|00)/.test(current) ? '' : current);
+                        update(region, true);
+                        input.value += national;
+                        input.setCustomValidity('');
+                        close();
+                        input.focus();
+                    });
+                    menu.append(option);
+                });
+            }
+            for (const option of menu.children) {
+                option.setAttribute('aria-pressed', String(option.dataset.region === select.value));
+            }
+            menu.hidden = false;
+            picker.setAttribute('aria-expanded', 'true');
+            (menu.querySelector('[aria-pressed="true"]') || menu.firstElementChild)?.focus();
+        });
+
+        wrapper.addEventListener('keydown', event => {
+            if (menu.hidden) return;
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                event.stopPropagation();
+                close(true);
+            }
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                event.preventDefault();
+                const current = document.activeElement;
+                (event.key === 'ArrowDown' ? current.nextElementSibling : current.previousElementSibling)?.focus();
+            }
+        });
+        wrapper.addEventListener('focusout', event => {
+            if (!wrapper.contains(event.relatedTarget)) close();
         });
         input.addEventListener('input', () => {
             input.setCustomValidity('');
@@ -84,7 +153,9 @@
         if (!event.target.matches?.('#billing_country')) return;
         const input = document.getElementById('billing_phone');
         const state = states.get(input);
-        if (state?.automatic && !input.value.trim()) state.update(event.target.value);
+        if (state?.automatic && regions[event.target.value] && (!input.value.trim() || input.value.trim() === state.code)) {
+            state.update(event.target.value, true);
+        }
     });
 
     document.addEventListener('submit', event => {
