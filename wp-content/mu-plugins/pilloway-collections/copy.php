@@ -146,4 +146,8 @@ return [
     'Beauty Balance® — ортопедична подушка з виїмкою під щоку. Сатин, ліоцел або шовкова суміш.' => [ 'en' => 'Beauty Balance® orthopedic pillow with a cheek recess. Choose cotton sateen, lyocell or a silk blend.', 'de' => 'Orthopädisches Beauty-Balance®-Kissen mit Wangenaussparung. Wählen Sie Satin, Lyocell oder Seidenmischung.', 'fr' => 'Oreiller orthopédique Beauty Balance® avec évidement pour la joue. Choisissez le satin, le lyocell ou un mélange de soie.', 'pl' => 'Poduszka ortopedyczna Beauty Balance® z wgłębieniem na policzek. Do wyboru satyna, lyocell lub mieszanka jedwabiu.' ],
     'Знижка' => [ 'en' => 'Discount', 'de' => 'Rabatt', 'fr' => 'Remise', 'pl' => 'Rabat' ],
     'Разом' => [ 'en' => 'Total', 'de' => 'Gesamt', 'fr' => 'Total', 'pl' => 'Razem' ],
+    'Ваш кошик' => [ 'en' => 'Your cart', 'de' => 'Ihr Warenkorb', 'fr' => 'Votre panier', 'pl' => 'Twój koszyk' ],
+    'Завантажуємо…' => [ 'en' => 'Loading…', 'de' => 'Wird geladen…', 'fr' => 'Chargement…', 'pl' => 'Wczytywanie…' ],
+    'Не вдалося завантажити кошик.' => [ 'en' => 'Could not load your cart.', 'de' => 'Der Warenkorb konnte nicht geladen werden.', 'fr' => 'Impossible de charger votre panier.', 'pl' => 'Nie udało się wczytać koszyka.' ],
+    'Ваш кошик порожній.' => [ 'en' => 'Your cart is empty.', 'de' => 'Ihr Warenkorb ist leer.', 'fr' => 'Votre panier est vide.', 'pl' => 'Twój koszyk jest pusty.' ],
 ];
