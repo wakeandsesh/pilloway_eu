@@ -169,6 +169,7 @@
                 const result = await request(config.submit, { ...fields, lang: config.lang, token: state.token, proof: state.proof, cart: state.cart });
                 completed = true;
                 trackOrder(result.transaction_id);
+                if (result.redirect_url) window.location.assign(result.redirect_url);
                 form.hidden = submit.hidden = true;
                 status.textContent = labels.success + ' #' + result.number + '. ' + labels.info;
                 document.body.dispatchEvent(new CustomEvent('wc-blocks_removed_from_cart'));

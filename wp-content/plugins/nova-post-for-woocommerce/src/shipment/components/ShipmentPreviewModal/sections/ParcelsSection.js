@@ -14,7 +14,7 @@ import { __ } from '@wordpress/i18n';
  */
 import styles from '../styles.module.scss';
 
-export const ParcelsSection = ({ parcels }) => {
+export const ParcelsSection = ({ parcels, onChange, disabled }) => {
     if (!parcels || parcels.length === 0) {
         return null;
     }
@@ -41,13 +41,10 @@ export const ParcelsSection = ({ parcels }) => {
                         <h4 className={styles['shipment-preview-modal__parcel-title']}>
                             {__('Parcel', 'nova-post-for-woocommerce')} #{index + 1}
                         </h4>
-                        {renderField(
-                            __('Weight (kg)', 'nova-post-for-woocommerce'),
-                            parcel.actualWeight
-                        )}
-                        {renderField(__('Length (cm)', 'nova-post-for-woocommerce'), parcel.length)}
-                        {renderField(__('Width (cm)', 'nova-post-for-woocommerce'), parcel.width)}
-                        {renderField(__('Height (cm)', 'nova-post-for-woocommerce'), parcel.height)}
+                        {<label className={styles['shipment-preview-modal__field']}><span>{__('Weight (kg)', 'nova-post-for-woocommerce')}:</span><input type="number" min={0.001} step={0.001} disabled={disabled} value={parcel.actualWeight} onChange={e => onChange(index, 'actualWeight', e.target.value === '' ? '' : Number(e.target.value) * 1000)} /></label>}
+                        {<label className={styles['shipment-preview-modal__field']}><span>{__('Length (cm)', 'nova-post-for-woocommerce')}:</span><input type="number" min={0.1} step={0.1} disabled={disabled} value={parcel.length} onChange={e => onChange(index, 'length', e.target.value === '' ? '' : Number(e.target.value) * 10)} /></label>}
+                        {<label className={styles['shipment-preview-modal__field']}><span>{__('Width (cm)', 'nova-post-for-woocommerce')}:</span><input type="number" min={0.1} step={0.1} disabled={disabled} value={parcel.width} onChange={e => onChange(index, 'width', e.target.value === '' ? '' : Number(e.target.value) * 10)} /></label>}
+                        {<label className={styles['shipment-preview-modal__field']}><span>{__('Height (cm)', 'nova-post-for-woocommerce')}:</span><input type="number" min={0.1} step={0.1} disabled={disabled} value={parcel.height} onChange={e => onChange(index, 'height', e.target.value === '' ? '' : Number(e.target.value) * 10)} /></label>}
                         {renderField(
                             __('Description', 'nova-post-for-woocommerce'),
                             parcel.description

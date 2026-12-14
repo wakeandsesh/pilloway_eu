@@ -1,0 +1,58 @@
+<?php
+/** Localized editorial copy, without environment-specific URLs. */
+return [
+    'uk' => [
+        'Новорічний розпродаж Pilloway®: подушки для сну, дому та роботи',
+        'Подаруйте комфорт, який залишиться після свят. За промокодом %s отримайте 30%% знижки від поточної ціни подушки.',
+        'Для сну, роботи та beauty-процедур',
+        'Beauty Balance® має анатомічну виїмку під щоку. На сторінці колекції можна обрати колір і наволочку із сатину, ліоцелу або шовкової суміші. Family Dream® пропонує розміри для всієї родини, а профільовані подушки Correct Shape® підходять для сидіння вдома, в офісі або в авто. Beauty Balance® LASH — комплект із трьох подушок для beauty-процедур.',
+        'Як застосувати промокод',
+        'Додайте подушку в кошик, введіть %s і перевірте перераховану суму перед оформленням. Код діє і на акційні ціни та застосовується окремо від інших купонів.',
+        'Переглянути колекцію',
+    ],
+    'ru' => [
+        'Новогодняя распродажа Pilloway®: подушки для сна, дома и работы',
+        'Подарите комфорт, который останется после праздников. Промокод %s даёт скидку 30%% от текущей цены подушки.',
+        'Для сна, работы и beauty-процедур',
+        'У Beauty Balance® есть анатомическая выемка под щёку. На странице коллекции можно выбрать цвет и наволочку из сатина, лиоцелла или шёлковой смеси. Family Dream® предлагает размеры для всей семьи, а профильные подушки Correct Shape® подходят для сидения дома, в офисе или в автомобиле. Beauty Balance® LASH — комплект из трёх подушек для beauty-процедур.',
+        'Как применить промокод',
+        'Добавьте подушку в корзину, введите %s и проверьте сумму перед оформлением. Код действует и на акционные цены и применяется отдельно от других купонов.',
+        'Посмотреть коллекцию',
+    ],
+    'en' => [
+        'Pilloway® New Year sale: pillows for sleep, home and work',
+        'Give comfort that lasts beyond the holidays. Use %s for 30%% off the current pillow price.',
+        'For sleep, work and beauty treatments',
+        'Beauty Balance® has a shaped cheek recess. Choose your color and a cotton sateen, lyocell or silk-blend case on the collection page. Family Dream® comes in sizes for the whole family, while contoured Correct Shape® cushions are designed for sitting at home, in the office or in the car. Beauty Balance® LASH is a set of three pillows for beauty treatments.',
+        'How to use the promo code',
+        'Add a pillow to your cart, enter %s and check your updated total before placing the order. The code applies to sale prices and is used separately from other coupons.',
+        'View collection',
+    ],
+    'de' => [
+        'Pilloway® Neujahrsaktion: Kissen zum Schlafen, für zu Hause und für die Arbeit',
+        'Verschenken Sie Komfort über die Feiertage hinaus. Mit %s erhalten Sie 30%% Rabatt auf den aktuellen Kissenpreis.',
+        'Zum Schlafen, Arbeiten und für Kosmetikbehandlungen',
+        'Beauty Balance® hat eine ergonomische Wangenaussparung. Auf der Kollektionsseite wählen Sie Farbe und Bezug aus Baumwollsatin, Lyocell oder Seidenmischung. Family Dream® bietet Größen für die ganze Familie. Konturierte Correct Shape®-Kissen eignen sich zum Sitzen zu Hause, im Büro oder im Auto. Beauty Balance® LASH ist ein Set aus drei Kissen für Kosmetikbehandlungen.',
+        'So lösen Sie den Aktionscode ein',
+        'Legen Sie ein Kissen in den Warenkorb, geben Sie %s ein und prüfen Sie den neuen Gesamtbetrag vor der Bestellung. Der Code gilt auch auf Angebotspreise und wird einzeln eingelöst.',
+        'Kollektion ansehen',
+    ],
+    'fr' => [
+        'Offre du Nouvel An Pilloway® : des oreillers pour dormir, pour la maison et le travail',
+        'Offrez du confort au-delà des fêtes. Le code %s vous donne 30%% de remise sur le prix actuel de l’oreiller.',
+        'Pour dormir, travailler et réaliser des soins esthétiques',
+        'Beauty Balance® possède un évidement pour la joue. Sur la page de la collection, choisissez la couleur et une taie en satin de coton, en lyocell ou en mélange de soie. Family Dream® propose des tailles pour toute la famille, tandis que les coussins profilés Correct Shape® sont conçus pour s’asseoir à la maison, au bureau ou en voiture. Beauty Balance® LASH réunit trois coussins pour les soins esthétiques.',
+        'Comment utiliser le code promo',
+        'Ajoutez un oreiller au panier, saisissez %s et vérifiez le total recalculé avant de commander. Le code s’applique aussi aux prix en promotion et s’utilise séparément des autres coupons.',
+        'Voir la collection',
+    ],
+    'pl' => [
+        'Wyprzedaż noworoczna Pilloway®: poduszki do snu, domu i pracy',
+        'Podaruj komfort także po świętach. Kod %s daje 30%% rabatu od aktualnej ceny poduszki.',
+        'Do snu, pracy i zabiegów kosmetycznych',
+        'Beauty Balance® ma profilowane wgłębienie na policzek. Na stronie kolekcji wybierz kolor i poszewkę z bawełnianej satyny, lyocellu lub mieszanki jedwabiu. Family Dream® oferuje rozmiary dla całej rodziny, a profilowane poduszki Correct Shape® sprawdzą się podczas siedzenia w domu, w biurze i w samochodzie. Beauty Balance® LASH to zestaw trzech poduszek do zabiegów kosmetycznych.',
+        'Jak użyć kodu promocyjnego',
+        'Dodaj poduszkę do koszyka, wpisz %s i sprawdź przeliczoną kwotę przed złożeniem zamówienia. Kod obowiązuje także przy cenach promocyjnych i stosuje się go oddzielnie od innych kuponów.',
+        'Zobacz kolekcję',
+    ],
+];

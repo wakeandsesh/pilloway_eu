@@ -56,7 +56,7 @@ class ShipmentController {
         $note     = $request->get_param( 'note' ) ?? '';
 
         try {
-            $response = ShipmentApiService::create_shipment_from_order( $order_id, $note );
+            $response = ShipmentApiService::create_shipment_from_order( $order_id, $note, $request->get_param( 'parcels' ) );
             $this->track_shipment_created( $order_id, $response['track_number'], $response['shipment_cost'] );
         } catch ( ShipmentException $e ) {
             $this->track_shipment_failed( $order_id, $e->get_data() );

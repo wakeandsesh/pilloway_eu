@@ -869,7 +869,19 @@ class BoxPackerService {
         // Join unique names into a comma-separated string - limited length by API.
         $desc = empty( $unique_names ) ? 'Parcel' : implode( ', ', $unique_names );
 
-        return mb_strimwidth( $desc, 0, self::MAX_PARCEL_DESCRIPTION_LENGTH, '...', 'UTF-8' );
+        if ( function_exists( 'mb_strimwidth' ) ) {
+            return mb_strimwidth( $desc, 0, self::MAX_PARCEL_DESCRIPTION_LENGTH, '...', 'UTF-8' );
+        }
+
+        // Some hosting PHP builds lack mbstring. Never split a UTF-8 byte sequence.
+        $characters = preg_split( '//u', $desc, -1, PREG_SPLIT_NO_EMPTY );
+        if ( false === $characters ) {
+            return 'Parcel';
+        }
+        if ( count( $characters ) <= self::MAX_PARCEL_DESCRIPTION_LENGTH ) {
+            return $desc;
+        }
+        return implode( '', array_slice( $characters, 0, self::MAX_PARCEL_DESCRIPTION_LENGTH - 3 ) ) . '...';
     }
 
     /**

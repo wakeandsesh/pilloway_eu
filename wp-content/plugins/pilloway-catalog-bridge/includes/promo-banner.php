@@ -55,6 +55,15 @@ function pilloway_catalog_append_promo_banner_after_header( string $block_conten
 	) {
 		return $block_content;
 	}
+    if ( function_exists( 'pilloway_eu_coupon' ) && pilloway_eu_coupon() ) {
+        $collection_ids = array_filter( array_map( 'pilloway_eu_page_id', [ 'beauty-balance', 'correct-shape', 'family-dream' ] ) );
+        if ( pilloway_holiday_home() || ( $collection_ids && is_page( $collection_ids ) ) || is_checkout() ) {
+            return $block_content;
+        }
+        return $block_content . '<aside class="pilloway-promo-banner pw-promo-ribbon"><strong>−30%</strong><span>'
+            . esc_html( pilloway_eu_copy( 'з промокодом', 'по промокоду' ) ) . '</span><b>'
+            . esc_html( PILLOWAY_EU_COUPON ) . '</b></aside>';
+    }
 	return $block_content . pilloway_catalog_render_promo_banner();
 }
 add_filter( 'render_block', 'pilloway_catalog_append_promo_banner_after_header', 100, 2 );

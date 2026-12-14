@@ -79,7 +79,7 @@ export class CreateWaybillAction extends BaseAction {
         return renderModal(ShipmentPreviewModal, {
             previewData,
             onAction: async (data) => {
-                const response = await shipmentService.createShipment(orderId, { note: data.note });
+                const response = await shipmentService.createShipment(orderId, { note: data.note, parcels: data.parcels });
 
                 if (!response.track_number) {
                     throw new Error('No tracking number received from API');

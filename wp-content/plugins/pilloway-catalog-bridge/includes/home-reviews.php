@@ -5,6 +5,41 @@
  */
 defined( 'ABSPATH' ) || exit;
 
+/** Resolve imported review links from product identity, never from their stored host. */
+function pilloway_catalog_review_product_links( string $content ): string {
+	if ( false === strpos( $content, 'pilloway-review-products' ) ) {
+		return $content;
+	}
+	$language = function_exists( 'pll_get_post_language' ) ? (string) pll_get_post_language( get_the_ID(), 'slug' ) : '';
+	if ( ! $language && function_exists( 'pll_current_language' ) ) {
+		$language = (string) pll_current_language( 'slug' );
+	}
+	return preg_replace_callback( '~<div\b[^>]*class="[^"]*\bpilloway-review-products\b[^"]*"[^>]*>.*?</div>~s', static function ( $block ) use ( $language ) {
+		return preg_replace_callback( '~<a\b([^>]*)>(.*?)</a>~s', static function ( $link ) use ( $language ) {
+			$attributes = new WP_HTML_Tag_Processor( '<a ' . $link[1] . '>' );
+			$attributes->next_tag();
+			$href = html_entity_decode( (string) $attributes->get_attribute( 'href' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			$id = absint( $attributes->get_attribute( 'data-product-id' ) );
+			$sku = (string) $attributes->get_attribute( 'data-product-sku' );
+			if ( ! $id && $sku && function_exists( 'wc_get_product_id_by_sku' ) ) {
+				$id = wc_get_product_id_by_sku( $sku );
+			}
+			if ( ! $id && preg_match( '~/p(\d+)-~', (string) wp_parse_url( $href, PHP_URL_PATH ), $source ) ) {
+				$ids = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'fields' => 'ids', 'posts_per_page' => 1, 'meta_key' => '_pilloway_source_id', 'meta_value' => $source[1], 'lang' => $language, 'no_found_rows' => true ) );
+				$id = (int) ( $ids[0] ?? 0 );
+			}
+			if ( $id && $language && function_exists( 'pll_get_post' ) ) {
+				$id = (int) pll_get_post( $id, $language );
+			}
+			if ( ! $id || 'product' !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) || ( $language && function_exists( 'pll_get_post_language' ) && $language !== pll_get_post_language( $id, 'slug' ) ) ) {
+				return wp_strip_all_tags( $link[2] );
+			}
+			return '<a href="' . esc_url( get_permalink( $id ) ) . '">' . $link[2] . '</a>';
+		}, $block[0] );
+	}, $content );
+}
+add_filter( 'the_content', 'pilloway_catalog_review_product_links', 19 );
+
 function pilloway_catalog_home_reviews_page_id(): int {
 	static $page_ids = array();
 	$language = function_exists( 'pilloway_catalog_collections_language' )

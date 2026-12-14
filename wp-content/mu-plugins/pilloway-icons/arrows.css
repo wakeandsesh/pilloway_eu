@@ -1,0 +1,3 @@
+.pw-arrow{display:inline-block;width:1.15em;height:1.15em;min-width:1.15em;flex-shrink:0;vertical-align:-.18em;background-color:currentColor;-webkit-mask:url("arrow-right.svg") center/contain no-repeat;mask:url("arrow-right.svg") center/contain no-repeat}
+.pw-arrow--left{transform:rotate(180deg)}.pw-arrow--down{transform:rotate(90deg)}.pw-arrow--up-right{transform:rotate(-45deg)}
+@media(forced-colors:active){.pw-arrow{background-color:ButtonText}}

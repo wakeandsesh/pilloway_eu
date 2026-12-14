@@ -1,0 +1,543 @@
+/* Approved Beauty Balance layout */
+.pilloway-bb {margin:0 auto;padding:0 0 72px;max-width:none;--ink:#173427;--green:#20432f;--cream:#f6eee7;--card:#f8f4ef;--line:#e9e1da;color:var(--ink);font-family:Arial,sans-serif}
+.pilloway-bb *, .pilloway-bb *::before, .pilloway-bb *::after {box-sizing:border-box}
+.pilloway-bb [hidden] {display:none!important}
+.pilloway-bb h1,.pilloway-bb h2,.pilloway-bb h3 {color:var(--ink);letter-spacing:-.035em}
+.pilloway-bb .bb-button {display:inline-flex;gap:.75em;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--green);border-radius:12px;background:var(--green);color:white;text-align:center;font:700 15px/1.2 Arial,sans-serif;text-decoration:none;cursor:pointer;padding:9px 13px}
+.pilloway-bb .bb-button:hover {background:#305841;color:white}
+.pilloway-bb :focus-visible {outline:2px solid #77618d;outline-offset:3px}
+.pilloway-bb .bb-hero {background:var(--cream);padding:0;margin:0}
+.pilloway-bb .bb-hero-media {width:min(100%,1330px);margin:auto;min-height:0;padding:16px 16px 12px;display:grid;gap:10px;position:static}
+.pilloway-bb .bb-hero-media::before {content:none}
+.pilloway-bb .bb-hero-copy {position:static;display:block;text-align:left;padding:0 8px;width:auto;max-width:none;background:none;color:var(--ink)}
+.pilloway-bb .bb-brand {font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:750;color:#645952;margin:0 0 4px}
+.pilloway-bb .bb-hero h1 {font-size:clamp(26px,6.9vw,40px);line-height:1;max-width:18ch;margin:0 0 10px}
+.pilloway-bb .bb-intro {margin:0;color:#4b4440;font-size:14px;line-height:1.26;max-width:48ch}
+.bb-comparison {display:grid;align-content:center;gap:2px;min-width:0}
+.bb-comparison figure {position:relative;margin:0;overflow:hidden;border-radius:15px;background:#e7dacf;aspect-ratio:2.7}
+.bb-comparison img {width:100%;height:100%;object-fit:cover;object-position:center 52%;display:block}
+.bb-comparison figcaption {position:absolute;top:6px;left:7px;display:flex;align-items:center;gap:6px;border-radius:14px;background:#fffaf6;padding:4px 8px 4px 5px;color:#141915;font-weight:700;font-size:11px;line-height:1.05;max-width:108px}
+.bb-comparison figcaption b {display:grid;place-items:center;flex:none;width:19px;height:19px;border-radius:50%;background:#c0394b;color:white;font-size:15px}
+.bb-comparison figure + figure b {background:#668829}
+.bb-hero-actions {min-width:0}
+.bb-hero-icons {padding:0;margin:0 0 11px;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.bb-hero-icons li {display:flex;align-items:center;gap:7px;min-height:43px;background:#fffcfa;border-radius:12px;padding:4px 7px;font-size:12px;line-height:1.1;font-weight:700}
+.bb-hero-icons img {display:block;width:35px;height:32px;flex:none;object-fit:cover;border-radius:8px}
+.bb-offer {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.bb-offer del,.bb-card-price del {display:block;color:#665f5b;font-size:13px;line-height:1.12}
+.bb-offer strong {display:block;font-size:clamp(21px,6vw,30px);font-weight:790;line-height:1.1;letter-spacing:-.035em}
+.bb-tag {background:#e9e7cd;color:#263b25;border-radius:12px;padding:7px 9px;max-width:44%;font-size:11px;line-height:1.12;font-weight:700}
+.bb-hero-actions .bb-button {width:100%}
+.pilloway-bb .bb-hero-note {color:#222;text-align:center;margin:6px 0 0;font-size:12px}
+.pilloway-bb .bb-section {width:min(100% - 28px,1180px);padding:0;margin:25px auto}
+.pilloway-bb .bb-section h2 {font-size:clamp(21px,4.9vw,32px);line-height:1.08;margin:0 0 12px}
+#choose-pillow h2,.bb-section-lead {text-align:center}
+.bb-section-lead {font-size:14px;line-height:1.25;margin:0 auto 14px;max-width:48ch;color:#403934}
+.pilloway-bb .bb-material-rows {display:grid;gap:9px}
+.pilloway-bb .bb-material-row {display:grid;grid-template-columns:36% minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:4px;margin:0;overflow:hidden}
+.pilloway-bb .bb-card-photo {width:100%;height:100%;min-height:125px;object-fit:cover;border-radius:12px;display:block}
+.bb-card-copy {min-width:0;padding:5px 5px 4px 0}
+.bb-card-copy h3 {font-size:18px;line-height:1.1;margin:0 0 4px}
+.bb-card-description {margin:0 0 4px;font-size:12px;line-height:1.15;color:#413a35}
+.bb-card-price strong {font-size:17px;line-height:1}
+.bb-card-price small {display:block;font-size:10px}
+.bb-card-swatches {display:flex;flex-wrap:wrap;margin:0 0 3px;gap:1px}
+.pilloway-bb .bb-card-swatches .bb-color-choice {display:grid;place-items:center;margin:0;border:none;border-radius:50%;padding:0;background:none;width:27px;height:28px;min-height:0}
+.bb-card-swatches img {width:17px;height:17px;object-fit:cover;border-radius:50%;display:block}
+.pilloway-bb .bb-material-row .bb-choose {margin:0;width:100%;min-height:44px}
+.pilloway-bb .bb-benefits-detail {margin:0;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pilloway-bb .bb-benefits-detail li {display:flex;min-height:0;align-items:center;text-align:left;background:#f6f0f1;border:0;border-radius:12px;padding:5px;gap:7px;font-size:12px;line-height:1.1}
+.bb-benefit-art {width:39%;border-radius:9px;object-fit:cover;height:auto}
+.pilloway-bb .bb-memory {display:grid;grid-template-columns:minmax(86px,22%) 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);padding:7px;border-radius:13px}
+.bb-memory img {width:100%;height:auto;border-radius:9px;display:block}
+.pilloway-bb .bb-memory h2 {font-size:16px;margin:0 0 4px}
+.bb-memory p {margin:0;font-size:13px;line-height:1.2}
+@keyframes bb-reveal {from {opacity:.55;transform:translateY(32px)}}
+.bb-handle {height:4px;width:42px;margin:-6px auto 12px;border-radius:9px;background:#b4ada5}
+.pilloway-bb .bb-selection {font-size:12px;margin:0;text-align:right}
+.pilloway-bb .bb-picker-actions {display:grid;grid-template-columns:auto 1fr;gap:7px}
+.bb-quantity {display:flex;align-items:center;justify-content:center;border:1px solid #dfd5cd;border-radius:12px;min-height:44px;font-weight:700}
+.bb-quantity button {min-width:44px;min-height:44px;background:none;border:0;color:var(--ink);font-size:21px;cursor:pointer}
+.bb-quantity output {min-width:1.5em;text-align:center}
+.pilloway-bb .bb-quick {grid-column:1/-1;background:transparent;color:var(--green)}
+.pilloway-bb .bb-quick:hover {background:#efe9df;color:var(--green)}
+.pilloway-bb .bb-status {margin:5px 0;font-size:12px}
+@media (min-width:760px) {
+ .pilloway-bb .bb-hero-media {padding:24px 32px;grid-template-columns:1fr 1fr;gap:12px 32px}
+ .pilloway-bb .bb-hero-copy {grid-row:1;grid-column:1;padding:0}
+ .pilloway-bb .bb-comparison {grid-column:2;grid-row:1/span 2}
+ .bb-comparison figure {aspect-ratio:3}
+ .pilloway-bb .bb-hero h1 {font-size:clamp(32px,3.65vw,57px)}
+ .bb-hero-icons {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .bb-hero-icons li {padding:4px}
+ .bb-hero-actions .bb-button {width:auto;min-width:215px}
+ .pilloway-bb .bb-hero-note {display:inline-block;margin-left:12px}
+ .pilloway-bb .bb-material-rows {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pilloway-bb .bb-material-row {grid-template-columns:1fr}
+ .pilloway-bb .bb-card-photo {aspect-ratio:1.65;min-height:0}
+ .bb-card-copy {padding:6px 9px 8px}
+ .pilloway-bb .bb-benefits-detail {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .pilloway-bb .bb-benefits-detail li {font-size:14px}
+ .bb-handle {display:none}
+}
+@media (prefers-reduced-motion:reduce) {}
+
+.bb-promo-bar {display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:6px 12px;color:#fff;background:#254431;text-align:center;font:700 13px/1.25 Arial,sans-serif}
+.bb-promo-bar button {border:1px solid #fff9;border-radius:20px;padding:4px 9px;background:none;color:white;font:inherit;cursor:pointer}
+.bb-copy-status:empty,.bb-status:empty {display:none}
+.pilloway-bb .bb-feature {display:grid;gap:14px;align-items:center;border-radius:16px;background:var(--cream);padding:14px;overflow:hidden}
+.bb-feature p,.bb-feature li {font-size:14px;line-height:1.4;margin-top:0}
+.bb-feature picture,.bb-feature img {display:block;width:100%;height:auto;border-radius:12px}
+.pilloway-bb .bb-section:not(.bb-feature,.bb-memory) > h2 {text-align:center}
+.bb-benefits-detail,.bb-fabric,.bb-reviews {padding:0;display:grid;gap:8px;list-style:none}
+.bb-fabric {grid-template-columns:repeat(3,minmax(0,1fr))}
+.bb-fabric > div,.bb-reviews article {padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+.bb-fabric dt {font-weight:700}
+.bb-fabric dd,.bb-reviews blockquote {margin:6px 0 0;font-size:13px;line-height:1.3}
+.bb-review-summary {text-align:center}
+.bb-reviews {grid-auto-columns:minmax(0,86%);grid-auto-flow:column;overflow:auto;scroll-snap-type:x mandatory}
+.bb-reviews article {scroll-snap-align:start}
+.bb-reviews h3,.bb-reviews p {margin:0 0 6px}
+.bb-faq {max-width:820px}
+.bb-faq details {padding:7px 12px;background:var(--card);border:1px solid var(--line);border-radius:11px;margin-bottom:5px}
+.bb-faq summary {min-height:35px;align-content:center;cursor:pointer;font-weight:700;font-size:14px}
+.bb-faq details p {font-size:14px;line-height:1.4}
+.pilloway-bb .bb-finale {background:var(--cream);border-radius:16px;padding:18px;text-align:center}
+.bb-finale .bb-price {font-size:23px;font-weight:800;margin:8px 0}
+.bb-sticky {display:none}
+@media(max-width:759px) {
+ .bb-sticky:not([hidden]) {position:fixed;z-index:90;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 13px calc(7px + env(safe-area-inset-bottom));background:#fffbf8;border-top:1px solid var(--line)}
+ body:has(dialog[open], .pilloway-qc-panel, .wc-block-mini-cart__drawer.is-open) .bb-sticky {display:none}
+}
+@media(min-width:760px) {
+ .pilloway-bb .bb-feature {grid-template-columns:1fr 1fr;padding:22px;gap:24px}
+ .pilloway-bb .bb-reviews {grid-auto-columns:minmax(0,32%)}
+}
+.pilloway-bb .bb-hero h1 {font-weight:800}
+.pilloway-bb .bb-section h2 {font-weight:790}
+.bb-sleep-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.bb-sleep-grid article {background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.bb-sleep-grid article div {padding:8px}
+.bb-sleep-grid img {display:block;width:100%;height:auto;aspect-ratio:1.7;object-fit:cover}
+.bb-sleep-grid h3,.bb-sleep-grid p {margin:0 0 4px}
+.bb-sleep-grid p {font-size:13px;line-height:1.2}
+.pilloway-bb .bb-finale {text-align:left;overflow:hidden}
+.bb-finale img {float:right;width:min(46%,360px);height:auto;aspect-ratio:1.2;object-fit:cover;border-radius:12px;margin:0 0 9px 9px}
+.pilloway-bb .bb-finale h2 {text-align:left}
+.bb-finale::after {content:'';display:block;clear:both}
+.pilloway-bb .bb-reviews {grid-template-columns:none}
+.pilloway-bb .bb-reviews article {min-width:0;overflow-wrap:break-word}
+@media(max-width:360px) {}
+
+/* Keep the landing layout independent of generic theme and WooCommerce styles. */
+body.bb-landing .pilloway-category-strip {display:none!important}
+.pilloway-bb {--ink:#173428;--green:#214231;--cream:#f5ece4}
+.pilloway-bb h1,.pilloway-bb h2,.pilloway-bb h3 {font-family:Arial,sans-serif}
+.pilloway-bb .bb-hero-media {row-gap:12px}
+.bb-comparison figure {aspect-ratio:2.72}
+.bb-comparison img {object-position:center 63%}
+.bb-hero-icons li {padding-inline:8px}
+.bb-card-copy h3 {font-weight:750}
+.bb-card-photo {background:#eee6dc}
+.pilloway-bb .bb-faq summary {min-height:44px}
+.bb-fabric-table {table-layout:fixed;border-collapse:separate;border-spacing:2px;width:100%;font:13px/1.23 Arial,sans-serif}
+.bb-fabric-table th,.bb-fabric-table td {padding:8px 5px;background:var(--card);text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+.bb-fabric-table thead td,.bb-fabric-table thead th {background:transparent}
+.bb-fabric-table tbody th {text-align:left;padding-inline-start:8px}
+.bb-fabric-table tbody tr:first-child th {border-start-start-radius:10px}
+.bb-fabric-table tbody tr:first-child td:last-child {border-start-end-radius:10px}
+.bb-fabric-table tbody tr:last-child th {border-end-start-radius:10px}
+.bb-fabric-table tbody tr:last-child td:last-child {border-end-end-radius:10px}
+.bb-fabric-table img {display:block;aspect-ratio:4/3;width:100%;height:auto;object-fit:cover;border-radius:10px;margin:0 auto 5px;max-width:130px}
+.bb-visually-hidden {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.bb-skin {background:linear-gradient(125deg,#f9f0ee,#efe3ef)!important}
+.pilloway-bb .bb-reviews {grid-template-columns:none;grid-auto-columns:85%;padding-bottom:7px}
+.pilloway-bb .bb-reviews article {background:var(--card);color:var(--ink);white-space:normal}
+.pilloway-bb .bb-reviews article h3 {font-size:15px;font-weight:750}
+.pilloway-bb .bb-reviews article>p {font-size:12px;color:#635e56}
+@media(min-width:760px) {
+ .pilloway-bb .bb-reviews {grid-auto-columns:32%}
+ .bb-fabric-table th,.bb-fabric-table td {padding:11px 8px}
+}
+@media(max-width:359px) {
+ .bb-fabric-table {font-size:11px}
+ .bb-picker-actions {grid-template-columns:112px minmax(0,1fr)!important}
+ .bb-quantity button {min-width:42px}
+}
+@media(min-width:1024px) {
+ .pilloway-bb .bb-hero h1 {font-size:clamp(36px,3.15vw,49px);max-width:24ch}
+ .pilloway-bb .bb-intro {font-size:15px}
+}
+.pilloway-bb .bb-hero-copy {padding-inline:8px}
+.pilloway-bb .bb-hero-media {gap:8px}
+.bb-hero-icons {margin-bottom:8px}
+.bb-hero-icons li {min-height:40px}
+.bb-hero-actions .bb-offer {margin:9px 0}
+.bb-anatomy-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,960px);margin:0 auto}
+.bb-anatomy-card {min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fffaf6}
+.bb-anatomy-card img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff}
+.bb-anatomy-card figcaption {padding:12px;text-align:center;color:var(--ink);font-size:16px;line-height:1.25;font-weight:700}
+@media(max-width:759px) {
+ .bb-anatomy-gallery {grid-auto-flow:column;grid-auto-columns:80%;grid-template-columns:none;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:6px}
+ .bb-anatomy-card {scroll-snap-align:start}
+ .bb-anatomy-card img {aspect-ratio:1.15}
+}
+.pilloway-bb .bb-skin {position:relative;isolation:isolate;border-radius:16px;overflow:hidden;padding:14px;display:grid;gap:8px}
+.pilloway-bb .bb-skin img {position:absolute;right:0;top:0;z-index:-1;width:69%;height:100%;object-fit:cover;object-position:56% 48%;mask-image:linear-gradient(to right,transparent 0,#000 43%)}
+.pilloway-bb .bb-skin h2 {text-align:left}
+.bb-skin-copy {width:62%}
+.bb-skin-copy p {margin:0 0 6px;font-size:13px;line-height:1.2}
+.bb-skin-answer {background:#fffaf3ed;border-radius:12px;display:flex;gap:8px;padding:9px;margin:0;line-height:1.25;font-size:13px}
+.bb-skin-answer>span:first-child {flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e3e9cd;color:#45662b;font-size:16px;font-weight:800}
+.pilloway-bb .bb-fabric-table img {aspect-ratio:1}
+.pilloway-bb .bb-card-photo {object-fit:contain;background:#eee5da;mix-blend-mode:multiply}
+@media(min-width:760px) {
+ .pilloway-bb .bb-hero-media {gap:12px 32px;padding:24px 32px}
+ .pilloway-bb .bb-hero-copy {padding-inline:0}
+ .pilloway-bb .bb-skin {min-height:330px;align-content:end;padding:22px}
+ .bb-skin-copy,.bb-skin-answer {max-width:49%}
+ .bb-anatomy-figure {width:min(100%,640px)}
+}
+.pilloway-bb .bb-card-photo {background:#f7f1ec}
+.pilloway-bb .bb-reviews {align-items:start;grid-auto-columns:100%;gap:9px}
+.pilloway-bb .bb-reviews article {display:flex;align-items:flex-start;gap:9px;padding:10px}
+.bb-reviews article>img {flex:none;width:clamp(58px,18vw,80px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.bb-reviews article>div {min-width:0}
+.bb-reviews article blockquote {font-size:13px;line-height:1.3}
+.bb-review-rating {color:#a86411;font-size:13px;letter-spacing:.04em}
+.bb-reviews article time,.bb-review-product {font-size:11px;color:#605a54}
+.bb-reviews article time {margin-left:6px}
+.bb-review-product {margin:7px 0 0;line-height:1.25}
+.bb-review-nav {display:flex;justify-content:center;gap:8px;margin-top:5px}
+.bb-review-nav button {width:44px;height:44px;border:1px solid var(--line);background:var(--card);color:var(--green);border-radius:50%;font-size:18px;cursor:pointer}
+@media(min-width:760px) {.pilloway-bb .bb-reviews {grid-auto-columns:32.8%}}
+.bb-review-link {text-align:center;font-size:13px;margin:-4px 0 12px}
+.bb-review-link a {color:var(--green)}
+.pilloway-bb .bb-skin img {mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.3) 26%,#000 63%)}
+.bb-benefits-detail strong {display:block}
+.bb-benefits-detail small {display:none}
+.bb-swatches+.bb-offer {margin-top:5px}
+.pilloway-bb .bb-picker-actions {gap:9px}
+@media(min-width:760px) {
+ .pilloway-bb {display:flex;flex-direction:column}
+ .pilloway-bb .bb-hero {order:-2}
+ .pilloway-bb .bb-benefits-section {order:-1;margin-top:20px;margin-bottom:14px}
+ .pilloway-bb .bb-benefits-section .bb-benefits-detail {gap:10px}
+ .pilloway-bb .bb-benefits-detail li {padding:7px;min-height:73px;gap:9px}
+ .bb-benefits-detail small {display:block;font-size:11px;line-height:1.2;color:#615868;margin-top:4px}
+ .bb-benefit-art {max-width:92px}
+}
+.bb-benefits-detail strong {font-weight:750}
+@media(max-width:759px) and (min-height:750px) {
+ .pilloway-bb .bb-picker-actions .bb-button,.bb-quantity {min-height:49px}
+}
+.bb-hero-icons img {width:32px;height:32px;object-fit:contain;border-radius:0}
+.bb-hero-icons li {gap:8px}
+.pilloway-bb .bb-finale {padding:0;background:#fffaf6;border:1px solid var(--line);box-shadow:0 2px 4px #3b25181a}
+.bb-finale-poster {position:relative;isolation:isolate;background:#eee1d5;overflow:hidden;border-radius:14px}
+.bb-finale-poster img {position:absolute;float:none;z-index:-1;inset:0 0 0 auto;width:77%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:63% 48%;margin:0;border-radius:0;mask-image:linear-gradient(to right,transparent,#000 63%)}
+.bb-finale-copy {width:min(67%,480px);min-height:154px;padding:12px 10px 13px 13px}
+.pilloway-bb .bb-finale-copy h2 {margin:0 0 8px;text-align:left;font-size:clamp(18px,4.6vw,30px)}
+.bb-finale-copy p {margin:0;font-size:13px;line-height:1.24}
+.bb-finale-purchase {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px}
+.bb-finale-price {padding-right:8px;border-right:1px solid #d8d0c7}
+.bb-finale-price small {display:block;font-size:10px;line-height:1.13}
+.bb-finale-price strong {display:block;font-size:clamp(18px,5.5vw,27px);white-space:nowrap;line-height:1.13}
+.bb-finale-purchase .bb-button {min-width:0;flex:1;max-width:245px}
+.bb-faq summary {display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.bb-faq summary::-webkit-details-marker {display:none}
+.bb-faq summary::after {content:'';flex:none;width:7px;height:7px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin:0 4px 4px 0}
+.bb-faq details[open] summary::after {transform:rotate(225deg);margin-bottom:0}
+@media(min-width:760px) {
+ .bb-hero-icons li {background:transparent;border-radius:0;border-inline-end:1px solid #e4d9d1}
+ .bb-hero-icons li:last-child {border-inline-end:0}
+ .bb-finale-copy {min-height:225px;padding:24px}
+ .bb-finale-copy p {font-size:15px}
+ .bb-finale-purchase {padding:12px 24px}
+}
+.bb-promo-bar {position:relative;min-height:30px;line-height:1.1}
+.bb-promo-bar button {color:#f2e1a3;border:0;padding:0;background:transparent;font-size:inherit;font-weight:800}
+.bb-promo-bar button:not(:disabled):hover {text-decoration:underline}
+.bb-promo-bar button:disabled {opacity:1;cursor:default}
+.bb-copy-status:not(:empty) {position:absolute;z-index:3;top:calc(100% + 3px);right:12px;padding:6px 9px;border-radius:6px;background:#254431;color:#fff}
+@media(max-width:360px) {.bb-promo-bar {font-size:12px;padding-inline:6px}}
+.bb-promo-bar {box-sizing:border-box}
+.pilloway-bb {padding-bottom:0}
+.bb-finale-poster img {mask-image:linear-gradient(to right,transparent 14%,rgba(0,0,0,.24) 40%,#000 72%)}
+@media(max-width:759px) {body.bb-landing:has(.pilloway-bb) {padding-bottom:calc(65px + env(safe-area-inset-bottom))}}
+.bb-finale-poster img {object-position:60% 67%}
+.bb-sleep-grid img {aspect-ratio:1.72;object-fit:cover;object-position:center 45%}
+.bb-tag {display:inline-flex;gap:6px;align-items:center;line-height:1.12}
+.bb-tag img {width:17px;height:17px;object-fit:contain;flex:none}
+.bb-offer .bb-tag strong {font-size:inherit;display:inline;letter-spacing:0}
+.pilloway-bb .bb-faq details {padding-block:2px}
+.bb-faq details p {padding-block:0 7px}
+@media(min-width:1024px) {
+ .pilloway-bb .bb-hero-media {grid-template-rows:max-content 1fr;align-content:start}
+ .pilloway-bb .bb-hero-actions {align-self:start}
+ .pilloway-bb .bb-hero-actions .bb-offer {justify-content:flex-start;gap:24px}
+ .pilloway-bb .bb-comparison figcaption {max-width:142px;font-size:13px;padding:6px 9px}
+}
+@media(min-width:1024px) {
+ .pilloway-bb .bb-hero-actions {display:grid;grid-template-columns:minmax(225px, 52%) 1fr;grid-template-rows:auto 1fr auto;align-self:stretch;column-gap:14px}
+ .pilloway-bb .bb-hero-actions .bb-hero-icons,.pilloway-bb .bb-hero-actions .bb-offer {grid-column:1 / -1}
+ .pilloway-bb .bb-hero-actions .bb-offer {align-self:center}
+ .pilloway-bb .bb-hero-actions .bb-button {grid-column:1;min-height:48px}
+ .pilloway-bb .bb-hero-actions .bb-hero-note {grid-column:2;align-self:center;text-align:left;margin:0}
+ .pilloway-bb .bb-hero-copy .bb-intro {max-width:53ch}
+}
+.pilloway-bb .bb-material-row[data-material="satin"] {background:linear-gradient(110deg,#f1e7db,#faf6f0 57%)}
+.pilloway-bb .bb-material-row[data-material="lyocell"] {background:linear-gradient(110deg,#f3e4e5,#faf5f1 57%)}
+.pilloway-bb .bb-material-row[data-material="silk"] {background:linear-gradient(110deg,#e7ebdf,#f9f7ee 57%)}
+.pilloway-bb .bb-material-row .bb-card-photo {background:transparent}
+.bb-card-swatches img {border:1px solid #fffaf4}
+.bb-card-media {position:relative;margin:0;overflow:hidden;min-height:124px;border-radius:12px;isolation:isolate;background:linear-gradient(145deg,#fff9,transparent 65%)}
+.pilloway-bb .bb-material-row .bb-card-photo {width:100%;height:100%;object-fit:contain;display:block;transform:scale(1.075);transform-origin:center 53%;mix-blend-mode:multiply}
+.pilloway-bb .bb-card-price strong {font-size:18px;font-weight:750}
+@media(min-width:760px) {
+ .bb-card-media {aspect-ratio:1.75}
+ .pilloway-bb .bb-material-row .bb-card-photo {transform:scale(1.04)}
+}
+.pilloway-bb .bb-card-media {background:linear-gradient(145deg,#f7eee3,#eee2d4)}
+.pilloway-bb [data-material="lyocell"] .bb-card-media {background:linear-gradient(145deg,#f8eeed,#eedbdc)}
+.pilloway-bb [data-material="silk"] .bb-card-media {background:linear-gradient(145deg,#f2f3e9,#e2e8d9)}
+
+
+.bb-sticky-price strong {display:block;font-size:18px;line-height:1.05;font-weight:750}
+.bb-sticky-price small {display:block;font-size:10px;line-height:1.1;margin-top:3px}
+.bb-sticky .bb-button {min-width:45%}
+@media(max-width:759px) {
+}
+
+
+.bb-comparison figure {aspect-ratio:auto}
+.bb-comparison figure > img {height:auto;object-fit:contain;object-position:center}
+/* Readable body copy and labels. Section titles keep their approved scale. */
+.pilloway-bb {font-size:17px;color:#173428}
+.pilloway-bb .bb-hero-copy .bb-intro {font-size:18px;line-height:1.42;color:#26372f;font-weight:500}
+.pilloway-bb .bb-brand {font-size:15px;line-height:1.2;color:#173428;font-weight:750}
+.pilloway-bb .bb-hero-note,.pilloway-bb .bb-section-lead {font-size:16px;line-height:1.4;color:#293a31;font-weight:500}
+.pilloway-bb .bb-hero-icons li,.pilloway-bb .bb-benefits-detail li {font-size:15px;line-height:1.3;color:#173428;font-weight:500}
+.pilloway-bb .bb-benefits-detail li>span {min-width:0;overflow-wrap:anywhere}
+.pilloway-bb .bb-benefits-detail small {font-size:15px;line-height:1.3;color:#3f453f;font-weight:500}
+.bb-comparison figcaption {font-size:15px;max-width:142px;color:#173428}
+.pilloway-bb .bb-offer del,.pilloway-bb .bb-card-price del {font-size:16px;color:#4a443f;font-weight:500}
+.pilloway-bb .bb-offer strong {font-size:clamp(24px,6.6vw,34px)}
+.pilloway-bb .bb-tag {font-size:16px;line-height:1.2;padding:10px 12px;max-width:56%;border-radius:13px;color:#263b25}
+.pilloway-bb .bb-tag img {width:21px;height:21px}
+.pilloway-bb .bb-tag strong {font-size:inherit}
+.pilloway-bb .bb-button {font-size:17px}
+.pilloway-bb .bb-card-description,.pilloway-bb .bb-picker-desc {font-size:16px;line-height:1.38;color:#29352f;font-weight:500}
+.pilloway-bb .bb-card-price small,.pilloway-bb .bb-sticky-price small,.pilloway-bb .bb-finale-price small {font-size:15px;line-height:1.25;color:#33443a;font-weight:500}
+.pilloway-bb .bb-card-price strong {font-size:22px;line-height:1.12}
+.pilloway-bb .bb-skin-copy p,.pilloway-bb .bb-skin-answer,.pilloway-bb .bb-memory p,.pilloway-bb .bb-sleep-grid p,.pilloway-bb .bb-finale-copy p {font-size:16px;line-height:1.42;color:#25372f;font-weight:500}
+.bb-anatomy-card figcaption {font-size:16px;color:#173428}
+.pilloway-bb table.bb-fabric-table {font-size:15px;line-height:1.35;color:#173428;font-weight:500}
+.pilloway-bb table.bb-fabric-table td,.pilloway-bb table.bb-fabric-table th {font-size:inherit;line-height:inherit;color:inherit;word-break:normal;overflow-wrap:break-word;hyphens:auto}
+.pilloway-bb table.bb-fabric-table tbody th {font-weight:750}
+@media(max-width:759px) {
+ .pilloway-bb table.bb-fabric-table thead td:first-child,.pilloway-bb table.bb-fabric-table tbody th[scope="row"] {width:34%}
+}
+.pilloway-bb .bb-faq summary,.pilloway-bb .bb-faq details p {font-size:17px;line-height:1.42;color:#25372f;font-weight:500}
+.pilloway-bb .bb-faq summary {padding-block:8px}
+.pilloway-bb .bb-reviews article blockquote {font-size:16px;line-height:1.42;color:#25372f;font-weight:500}
+.pilloway-bb .bb-review-summary,.pilloway-bb .bb-review-link,.pilloway-bb .bb-review-rating,.pilloway-bb .bb-picker-material,.pilloway-bb .bb-selection {font-size:16px}
+.pilloway-bb .bb-reviews article time,.pilloway-bb .bb-review-product {font-size:15px;color:#48423d;font-weight:500}
+.pilloway-bb .bb-status {font-size:15px}
+.bb-promo-bar {font-size:16px;min-height:38px;line-height:1.2}
+@media(max-width:359px) {
+ .bb-promo-bar {font-size:14px}
+ .pilloway-bb table.bb-fabric-table {font-size:14px}
+ .pilloway-bb .bb-tag {font-size:15px;padding-inline:9px}
+}
+@media(min-width:760px) {
+ .pilloway-bb .bb-hero-copy .bb-intro {font-size:20px}
+ .pilloway-bb .bb-section-lead {font-size:17px}
+ .pilloway-bb .bb-card-description,.pilloway-bb .bb-picker-desc {font-size:17px}
+ .pilloway-bb .bb-skin-copy p,.pilloway-bb .bb-skin-answer,.pilloway-bb .bb-memory p,.pilloway-bb .bb-sleep-grid p,.pilloway-bb .bb-finale-copy p {font-size:17px}
+ .pilloway-bb table.bb-fabric-table {font-size:16px}
+ .pilloway-bb .bb-reviews article blockquote {font-size:17px}
+ .pilloway-bb .bb-reviews article time,.pilloway-bb .bb-review-product {font-size:15px}
+}
+
+/* Reference composition: scoped to the Beauty Balance page. */
+body.bb-landing .wp-block-site-logo {display:none}
+body.bb-landing .wp-block-site-title a {font:700 25px/1 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#20432f;text-decoration:none}
+body.bb-landing header .wp-block-site-title {margin:0}
+.pilloway-bb .bb-button {background:linear-gradient(115deg,#193f2d,#315542);border-radius:11px;font-weight:700}
+.pilloway-bb .bb-quick {background:transparent}
+.pilloway-bb .bb-hero-icons li {font-weight:700}
+.pilloway-bb .bb-hero-copy .bb-intro {line-height:1.32}
+.pilloway-bb .bb-benefits-detail li>span {overflow-wrap:normal;hyphens:manual;word-break:normal}
+.pilloway-bb .bb-benefits-detail li {background:linear-gradient(120deg,#faf6f2,#f3edf2);font-weight:700}
+.pilloway-bb .bb-card-copy {position:relative;padding-right:12px}
+.pilloway-bb .bb-card-copy::after {content:'›';position:absolute;right:0;top:42%;font-size:25px;color:#20432f}
+.pilloway-bb .bb-card-swatches img {width:20px;height:20px}
+.pilloway-bb .bb-material-row {background:#fbf7f2;border-radius:18px}
+.pilloway-bb .bb-card-price strong {font-weight:800;font-size:24px}
+.pilloway-bb .bb-sleep-grid h3 {font-size:17px;font-weight:700;margin-bottom:5px}
+.pilloway-bb .bb-reviews {align-items:start;min-height:0;height:auto;grid-auto-rows:max-content;scrollbar-width:none;padding-bottom:0}
+.pilloway-bb .bb-reviews article {min-height:0;height:auto;align-self:start;padding:16px;border-radius:22px}
+.pilloway-bb .bb-reviews article>img {border-radius:50%;width:88px;height:88px;object-fit:cover}
+.pilloway-bb .bb-review-product {font-size:13px;line-height:1.3}
+.pilloway-bb .bb-review-nav {margin-top:12px}
+.pilloway-bb .bb-faq details {border-radius:14px;margin-block:5px}
+.pilloway-bb .bb-finale-poster img {object-fit:contain;width:65%;mask-image:linear-gradient(to right,transparent,#000 50%)}
+.pilloway-bb .bb-finale-price strong {font-weight:800}
+.pilloway-bb .bb-zone-diagram {position:relative;max-width:800px;aspect-ratio:1.45;margin:auto;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse,#f5eee5,#f0e7dd)}
+.bb-zone-diagram>img {position:absolute;width:85%;height:85%;object-fit:contain;left:7.5%;top:9%;mix-blend-mode:multiply}
+.bb-zone-label {position:absolute;max-width:28%;padding:8px 10px;background:#fffaf5;border-radius:12px;text-align:center;font-size:15px;font-weight:700;line-height:1.2;box-shadow:0 2px 8px #46321d0a}
+.bb-zone-label::after {content:'';position:absolute;left:50%;top:100%;height:55px;border-left:1px dotted #55735c}
+.bb-zone-head {left:5%;top:6%}.bb-zone-back {left:36%;top:6%}.bb-zone-ear {right:4%;top:6%}
+.bb-zone-cheek {left:18%;bottom:5%}.bb-zone-neck {right:12%;bottom:5%}
+.bb-zone-cheek::after,.bb-zone-neck::after {top:auto;bottom:100%;height:36px}
+.bb-original-diagrams {max-width:800px;margin:12px auto 0}
+.bb-original-diagrams summary {cursor:pointer;text-align:center;padding:10px;font-size:15px;color:#20432f}
+@media(min-width:1024px){
+ .pilloway-bb .bb-hero-media {width:min(100%,1220px);grid-template-columns:1fr 1fr;gap:16px 36px;padding:24px 26px}
+ .pilloway-bb .bb-hero-actions {align-self:start;display:grid;grid-template-rows:auto auto auto;row-gap:5px}
+ .pilloway-bb .bb-hero-actions .bb-offer {margin:12px 0;align-self:start}
+ .pilloway-bb .bb-comparison {align-self:start}
+ .pilloway-bb .bb-hero-copy .bb-intro {font-size:18px}
+ .pilloway-bb .bb-hero-icons {margin-bottom:0}
+ .pilloway-bb .bb-hero-icons li {font-size:14px;padding-inline:5px}
+ .pilloway-bb .bb-hero-icons img {width:28px}
+ .pilloway-bb .bb-section {margin-block:32px}
+ .pilloway-bb .bb-memory {max-width:800px;grid-template-columns:150px 1fr}
+}
+@media(max-width:759px){
+ .pilloway-bb .bb-hero-copy .bb-intro {font-size:17px;line-height:1.32}
+ .pilloway-bb .bb-hero-icons li {min-height:50px;font-size:14px;line-height:1.15;padding:7px 10px}
+ .pilloway-bb .bb-hero-icons img {width:36px;height:36px}
+ .pilloway-bb .bb-benefits-detail li {gap:6px;font-size:13px;line-height:1.2;padding:5px;min-height:65px}
+ .pilloway-bb .bb-benefit-art {width:38%;flex:none}
+ .pilloway-bb .bb-card-description {line-height:1.25}
+ .pilloway-bb .bb-card-price small {font-size:13px}
+ .pilloway-bb .bb-card-swatches .bb-color-choice {width:25px}
+ .pilloway-bb table.bb-fabric-table {table-layout:auto;font-size:14px}
+ .pilloway-bb table.bb-fabric-table th,.pilloway-bb table.bb-fabric-table td {overflow-wrap:normal;hyphens:manual;padding:8px 4px}
+ .pilloway-bb table.bb-fabric-table thead td:first-child,.pilloway-bb table.bb-fabric-table tbody th[scope="row"] {width:27%}
+ .pilloway-bb table.bb-fabric-table thead th {white-space:nowrap;font-size:13px}
+ .pilloway-bb .bb-sleep-grid p {font-size:14px;line-height:1.32}
+ .pilloway-bb .bb-reviews {grid-auto-columns:100%;align-items:start}
+ .pilloway-bb .bb-zone-diagram {aspect-ratio:1.2}
+ .bb-zone-label {font-size:12px;padding:6px;max-width:29%}
+ .bb-zone-label::after {height:35px}
+}
+@media(max-width:759px){
+ .pilloway-bb table.bb-fabric-table {table-layout:fixed;width:100%}
+ .pilloway-bb table.bb-fabric-table th,.pilloway-bb table.bb-fabric-table td {overflow-wrap:break-word;hyphens:auto}
+ .pilloway-bb table.bb-fabric-table thead th {white-space:normal}
+ .pilloway-bb table.bb-fabric-table thead td:first-child,.pilloway-bb table.bb-fabric-table tbody th[scope="row"] {width:27%}
+ .pilloway-bb .bb-zone-diagram {width:100%;min-width:0}
+}
+@media(max-width:759px){body.bb-landing header .wp-block-site-title a {font-size:20px;letter-spacing:.13em}body.bb-landing header .wp-block-woocommerce-customer-account {display:none}body.bb-landing header .is-layout-flex {gap:10px}}
+
+.bb-review-dots {display:flex;justify-content:center;gap:7px;margin-top:14px}
+.bb-review-dots button {width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#d9d3cd;cursor:pointer}
+.bb-review-dots button[aria-current=true] {width:12px;background:#20432f}
+.bb-summary-stars {color:#d89a39;letter-spacing:2px}
+body.bb-landing footer {background:linear-gradient(125deg,#234b35,#163d2c);color:#fff8ee;padding-top:32px;margin-top:32px}
+body.bb-landing footer::before {content:'PILLOWAY';display:block;text-align:center;letter-spacing:.25em;font:700 26px Arial,sans-serif;margin-bottom:24px}
+body.bb-landing footer a,body.bb-landing footer p,body.bb-landing footer h3,body.bb-landing footer strong {color:#fff8ee}
+@media(max-width:759px){.pilloway-bb .bb-reviews {overflow-y:hidden}.pilloway-bb .bb-review-nav {margin-top:12px}.pilloway-bb .bb-review-product {font-size:13px}}
+body.bb-landing footer,body.bb-landing footer p,body.bb-landing footer h3,body.bb-landing footer a,body.bb-landing footer strong,body.bb-landing footer span,body.bb-landing footer div {color:#fff8ee!important}
+@media(min-width:760px) and (max-width:1023px){.pilloway-bb .bb-reviews {grid-auto-columns:calc(50% - 7px)}}
+
+.pilloway-bb .bb-card-price {margin-bottom:12px}
+.pilloway-bb .bb-card-copy {display:flex;flex-direction:column}
+.pilloway-bb .bb-card-copy .bb-choose {margin-top:auto}
+
+.pilloway-bb .bb-card-price small.bb-card-promo {display:inline-block;margin-top:8px;padding:8px 10px;background:#eae8ce;border-radius:10px;color:#20432f;font-size:17px;line-height:1.3;font-weight:700}
+.bb-card-promo>span {font-weight:800;white-space:nowrap}
+.pilloway-bb .bb-card-description {margin-bottom:12px;line-height:1.4}
+.pilloway-bb .bb-card-copy::after {content:none}
+@media(max-width:759px){.pilloway-bb .bb-card-price small.bb-card-promo {font-size:16px;padding:7px 8px}.pilloway-bb .bb-material-row {grid-template-columns:34% minmax(0,1fr)}.pilloway-bb .bb-card-description {font-size:15px;line-height:1.38}}
+
+.pilloway-bb .bb-reviews article blockquote {font-size:20px;line-height:1.45}
+.pilloway-bb .bb-review-product {font-size:17px;line-height:1.4}
+.pilloway-bb .bb-reviews article time {font-size:16px}
+.bb-color-zone-layout {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.bb-color-zone-image {margin:0;min-width:0;background:#fff;border-radius:20px;overflow:hidden}
+.bb-color-zone-image img {display:block;width:100%;height:auto;object-fit:contain}
+.bb-zone-legend {list-style:none;display:grid;gap:8px;padding:0;margin:0}
+.bb-zone-legend li {display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#f8f4ef;font-size:17px;line-height:1.35;color:#173428}
+.bb-zone-number {display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--zone-color);color:#173428;font-size:17px;font-weight:800}
+@media(max-width:759px){.bb-color-zone-layout {grid-template-columns:minmax(0,1fr);gap:16px}.bb-zone-legend li {font-size:16px;padding:9px 10px}.pilloway-bb .bb-reviews article blockquote {font-size:18px}.pilloway-bb .bb-review-product {font-size:16px}}
+
+/* Keep every fabric color visible in product cards and in the picker. */
+.pilloway-bb .bb-card-colors {min-width:0;margin:7px 0 8px}
+.pilloway-bb .bb-card-colors-label {margin:0 0 4px;color:#4b6255;font-size:11px;line-height:1.15;font-weight:700}
+.pilloway-bb .bb-card-swatches {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%;max-width:100%;margin:0;overflow:visible}
+.pilloway-bb .bb-card-swatches .bb-color-choice {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;width:auto;height:auto;min-width:0;min-height:0;margin:0;padding:4px 3px;border:1px solid #e8ded5;border-radius:9px;background:#fffaf6;color:var(--ink);text-align:center;text-decoration:none;box-shadow:none;overflow:hidden}
+.pilloway-bb .bb-card-swatches .bb-color-choice img {display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;border:0;border-radius:6px}
+.pilloway-bb .bb-card-swatches .bb-color-choice__name {display:-webkit-box;max-width:100%;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;font-size:clamp(8px,.72vw,10px);line-height:1.1;font-weight:600}
+.pilloway-bb .bb-card-swatches .bb-color-choice[aria-current="true"] {border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.pilloway-bb .bb-card-swatches .bb-color-choice:focus-visible {outline:2px solid var(--green);outline-offset:-2px}
+.pilloway-bb .bb-card-swatches .bb-color-choice.is-unavailable {opacity:.5;filter:grayscale(.35)}
+@media(max-width:340px){html[lang^="ru"] .pilloway-bb .bb-hero-icons {grid-template-columns:minmax(0,1fr)}}
+.pilloway-bb .bb-card-swatches .bb-color-choice {padding:0;border-color:transparent;border-radius:8px;background:transparent;overflow:visible}
+.pilloway-bb .bb-card-swatches .bb-color-choice img,.pilloway-bb .bb-card-swatches .bb-color-choice__sample {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:0;border-radius:6px;background:#9bd4c8}
+.pilloway-bb .bb-card-swatches .bb-color-choice__name {display:block;max-width:100%;padding:3px 1px 0;font-size:clamp(12px,.9vw,13px);line-height:1.12;overflow:visible;overflow-wrap:anywhere;-webkit-line-clamp:unset}
+.pilloway-bb .bb-card-colors-label {margin-bottom:6px;color:var(--ink);font-size:clamp(13px,.95vw,14px)}
+.pilloway-bb .bb-card-swatches .bb-color-choice[aria-current="true"] {border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+@media(max-width:759px){
+ .pilloway-bb .bb-material-row {display:flex;flex-direction:column;gap:0}
+ .pilloway-bb .bb-card-copy {display:contents}
+ .pilloway-bb .bb-card-copy h3 {order:1;margin:12px 12px 4px}
+ .pilloway-bb .bb-card-media {order:2;width:100%;margin:0;min-height:0;aspect-ratio:1.72;border-radius:0;overflow:hidden}
+ .pilloway-bb .bb-card-photo {display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center;border-radius:0}
+ .pilloway-bb .bb-card-copy .bb-card-description {order:3;margin:10px 12px 0;font-size:16px;line-height:1.38}
+ .pilloway-bb .bb-card-copy .bb-card-price {order:4;margin:8px 12px 0}
+ .pilloway-bb .bb-card-copy .bb-card-colors {order:5;margin:10px 12px}
+ .pilloway-bb .bb-card-copy .bb-choose {order:6;margin:0 12px 12px;width:calc(100% - 24px)!important}
+ .pilloway-bb .bb-card-copy > p:not(.bb-card-description) {order:6;margin:0 12px 12px}
+}
+
+.pilloway-bb .bb-card-media{position:relative;aspect-ratio:1}
+.pilloway-bb .bb-card-media .bb-card-photo{width:100%;height:100%;object-fit:contain}
+.pilloway-bb .bb-photo-status:not(:empty){position:absolute;inset:auto 8px 8px;padding:6px 10px;background:#fff;color:#17343a;border-radius:8px;font-size:.85rem}
+.pilloway-bb .bb-card-swatches{display:flex;flex-wrap:wrap;gap:0;overflow:visible}
+.pilloway-bb .bb-card-swatches .bb-color-choice{display:grid;place-items:center;width:44px;min-width:44px;height:44px;padding:0}
+.pilloway-bb .bb-card-swatches .bb-color-choice :is(img,.bb-color-choice__sample){width:22px;height:22px;border:1px solid #857e88;border-radius:5px;object-fit:cover}
+.pilloway-bb .bb-card-swatches .bb-color-choice .bb-color-choice__name{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+.pilloway-bb .bb-color-pending{outline:1px dashed currentColor}
+.pilloway-bb .bb-card-copy .bb-picker-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pilloway-bb .bb-card-copy .bb-quick{background:transparent;color:#15342c;border:1px solid currentColor}
+.pilloway-bb .bb-card-copy button:disabled{opacity:.55;cursor:default}
+.pilloway-bb .bb-card-price small{display:block}
+.pilloway-bb .bb-material-facts{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 12px;padding:0;list-style:none;font-size:14px;line-height:1.4}
+.pilloway-bb .bb-material-facts li{padding:0}
+.pilloway-bb .bb-photo-retry{min-height:44px;border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.pilloway-bb .bb-photo-retry:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:759px){
+ .pilloway-bb .bb-card-copy .bb-material-facts{order:3;margin:8px 12px}
+ .pilloway-bb .bb-card-copy .bb-picker-actions{order:7;margin:0 12px 8px}
+ .pilloway-bb .bb-card-copy .bb-details{order:8;margin:0 12px 12px}
+ .pilloway-bb .bb-card-copy .bb-status{order:9}
+}
+
+/* Compact purchase controls and a restrained selected swatch. */
+.pilloway-bb,.pilloway-bb h1,.pilloway-bb h2,.pilloway-bb h3,.pilloway-bb .bb-button{font-family:Manrope,sans-serif}
+.pilloway-bb .bb-card-swatches .bb-color-choice{border:0;box-shadow:none;background:transparent;outline:none}
+.pilloway-bb .bb-card-swatches .bb-color-choice[aria-current="true"]{border:0;box-shadow:none}
+.pilloway-bb .bb-card-swatches .bb-color-choice[aria-current="true"] :is(img,.bb-color-choice__sample){box-shadow:0 0 0 2px #fff,0 0 0 3px #679a82}
+.pilloway-bb .bb-card-swatches .bb-color-choice:focus-visible{outline:2px solid #679a82;outline-offset:-5px}
+.pilloway-bb .bb-card-copy .bb-picker-actions{display:grid;grid-template-columns:minmax(0,1fr);width:auto}
+.pilloway-bb .bb-picker-actions .bb-button{width:100%;min-width:0;min-height:48px}
+.pilloway-bb .bb-card-price small.bb-card-promo{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;padding:8px 10px;background:#e4f2e7;color:#214c38;font-size:14px;font-weight:600;border-radius:9px}
+.pilloway-bb .bb-card-promo-price{font-weight:800;white-space:nowrap}
+.pilloway-bb .bb-coupon-badge{display:inline-block;padding:2px 6px;background:#c5e6ce;color:#16452d;border-radius:5px;font-size:inherit;font-weight:800;letter-spacing:.03em;white-space:nowrap}
+.pilloway-bb .bb-selection{text-align:left}
+.pilloway-bb .bb-status{color:#326b4d;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.pilloway-bb .bb-card-copy{min-width:0}
+
+/* Selected colour remains readable on touch devices; titles label each swatch. */
+.pilloway-bb .bb-card-copy .bb-selection{align-self:flex-start;display:inline-flex;max-width:calc(100% - 24px);padding:5px 9px;border-radius:7px;background:#e4f2e7;color:#214c38;font-size:14px;font-weight:650;line-height:1.4}
+.pilloway-bb .bb-card-copy .bb-details{display:block;width:auto;text-align:center;align-self:stretch;text-underline-offset:3px;padding:5px 0;font-size:14px}
+
+/* Seasonal offer: static and lightweight, no animation or extra requests. */
+.bb-promo-bar{background:radial-gradient(ellipse at 15% 0,#47745a 0,transparent 45%),linear-gradient(100deg,#153d30,#245640 60%,#153d30);color:#fff9e9;padding:9px 14px;font-family:Manrope,sans-serif;border-bottom:1px solid #d8bd7955;gap:7px}
+.bb-promo-bar button{display:inline-block!important;padding:3px 8px!important;background:#f2dfaa!important;color:#173c2a!important;border-radius:6px;font-weight:800}
+.bb-holiday-star{color:#f0d393;font-size:23px;line-height:1}
+@media(max-width:430px){.bb-promo-bar{font-size:12px;line-height:1.5;padding:7px 9px}.bb-promo-bar>span:nth-child(2){max-width:calc(100% - 30px)}}

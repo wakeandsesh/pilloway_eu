@@ -1,0 +1,5 @@
+.pw-promo-price{display:inline-flex;vertical-align:middle;flex-direction:column;gap:3px;box-sizing:border-box;max-width:100%;margin:6px 0 6px 10px;padding:7px 10px;border:1px solid #b6d6bc;border-radius:10px;background:#edf7ee;color:#235c3c;font-family:inherit;font-size:12px;font-weight:400;line-height:1.4;white-space:normal;text-align:left;text-decoration:none}
+.pw-promo-price>strong{font-size:16px;font-weight:700;line-height:1.2}
+.pw-promo-price>b,.pw-promo-price span>b{white-space:nowrap}
+.pw-promo-price .woocommerce-Price-amount{color:inherit;font-size:inherit}
+@media(max-width:480px){.pw-promo-price{margin-left:0;display:flex;width:fit-content}}

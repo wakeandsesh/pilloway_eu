@@ -312,6 +312,7 @@ final class Pilloway_Quick_Checkout {
 		}
 		return [
 			'number'         => $order->get_order_number(),
+			'redirect_url'   => $order->get_checkout_order_received_url(),
 			'transaction_id' => 'quick-' . $order->get_id(),
 		];
 	}

@@ -48,7 +48,7 @@ class ShipmentApiService {
      * @throws ShipmentException If the shipment cannot be created.
      * @throws ShipmentException If the shipment cannot be created.
      */
-    public static function create_shipment_from_order( $order_id, $note = '' ): array {
+    public static function create_shipment_from_order( $order_id, $note = '', $parcel_overrides = null ): array {
         $order = OrderRepository::get_order_or_fail( $order_id );
 
         if ( $order->get_meta( '_nova_post_shipment_id' ) ) {
@@ -56,6 +56,7 @@ class ShipmentApiService {
         }
 
         $shipment_data    = self::prepare_shipment_data( $order, $note );
+        $shipment_data['parcels'] = self::apply_parcel_overrides( $shipment_data['parcels'], $parcel_overrides );
         $validation_error = self::validate_shipment_data( $shipment_data );
         if ( $validation_error ) {
             $order->update_meta_data( '_nova_post_shipment_errors', array( $validation_error ) );
@@ -125,6 +126,23 @@ class ShipmentApiService {
      * } Preview data with validation status.
      * @throws ShipmentException If order not found or shipment already exists.
      */
+    public static function apply_parcel_overrides( array $parcels, $overrides ): array {
+        if ( null === $overrides ) { return $parcels; }
+        if ( ! is_array( $overrides ) || count( $overrides ) !== count( $parcels ) || array_keys( $overrides ) !== array_keys( $parcels ) ) {
+            throw new ShipmentException( 'Некоректна кількість посилок.', 422 );
+        }
+        foreach ( $overrides as $index => $values ) {
+            foreach ( [ 'actualWeight', 'length', 'width', 'height' ] as $field ) {
+                $value = is_array( $values ) ? ( $values[ $field ] ?? null ) : null;
+                if ( ! is_numeric( $value ) || ! is_finite( (float) $value ) || (float) $value < 1 || (float) $value > 100000000 ) {
+                    throw new ShipmentException( 'Вага та розміри посилки мають бути додатними числами.', 422 );
+                }
+                $parcels[ $index ][ $field ] = (int) round( (float) $value );
+            }
+        }
+        return $parcels;
+    }
+
     public static function prepare_and_validate_shipment_preview( $order_id ): array {
         $order = OrderRepository::get_order_or_fail( $order_id );
 

@@ -26,6 +26,8 @@ import { NoteSection } from './sections/NoteSection';
 
 export const ShipmentPreviewModal = ({ previewData, onClose, onAction }) => {
     const [note, setNote] = useState(previewData.shipment_data.note || '');
+    const [parcels, setParcels] = useState(previewData.shipment_data.parcels || []);
+    const validParcels = parcels.every(p => ['actualWeight','length','width','height'].every(k => Number.isFinite(Number(p[k])) && Number(p[k]) >= 1));
     const [isCreating, setIsCreating] = useState(false);
     const [creationError, setCreationError] = useState(null);
     const contentRef = useRef(null);
@@ -47,7 +49,7 @@ export const ShipmentPreviewModal = ({ previewData, onClose, onAction }) => {
         setCreationError(null);
 
         try {
-            await onAction({ note });
+            await onAction({ note, parcels });
         } catch (error) {
             const messages = getErrorMessages(error);
             setCreationError(
@@ -73,10 +75,10 @@ export const ShipmentPreviewModal = ({ previewData, onClose, onAction }) => {
 
         return parcels.map((parcel) => ({
             ...parcel,
-            length: parcel.length / 10,
-            width: parcel.width / 10,
-            height: parcel.height / 10,
-            actualWeight: parcel.actualWeight / 1000,
+            length: parcel.length === '' ? '' : parcel.length / 10,
+            width: parcel.width === '' ? '' : parcel.width / 10,
+            height: parcel.height === '' ? '' : parcel.height / 10,
+            actualWeight: parcel.actualWeight === '' ? '' : parcel.actualWeight / 1000,
         }));
     };
 
@@ -96,7 +98,7 @@ export const ShipmentPreviewModal = ({ previewData, onClose, onAction }) => {
 
                 <RecipientSection recipient={shipmentData.recipient} />
 
-                <ParcelsSection parcels={formatParcels(shipmentData.parcels)} />
+                <ParcelsSection parcels={formatParcels(parcels)} disabled={isCreating} onChange={(index, field, value) => setParcels(current => current.map((p, i) => i === index ? { ...p, [field]: value } : p))} />
 
                 {deliveryType.is_international && shipmentData.invoice && (
                     <InvoiceSection invoice={shipmentData.invoice} />
@@ -118,7 +120,7 @@ export const ShipmentPreviewModal = ({ previewData, onClose, onAction }) => {
                     variant="primary"
                     onClick={handleCreate}
                     isBusy={isCreating}
-                    disabled={!isValid || isCreating}
+                    disabled={!isValid || !validParcels || isCreating}
                 >
                     {__('Create Waybill', 'nova-post-for-woocommerce')}
                 </Button>

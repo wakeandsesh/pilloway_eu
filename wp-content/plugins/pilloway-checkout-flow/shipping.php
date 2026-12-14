@@ -64,6 +64,17 @@ add_action( 'woocommerce_after_checkout_validation', 'pilloway_checkout_flow_val
 
 /** Apply the same unpaid-quote guard if a client uses the Store API. */
 function pilloway_checkout_flow_validate_store_shipping_quote( $errors ) {
+	// The Mini Cart and cart page also use the Store API. They do not place an
+	// order, so a pending Nova Post quote must not block cart interactions or
+	// Pilloway Quick Checkout. Keep this guard on the Store API checkout route.
+	if ( ! defined( 'REST_REQUEST' ) || ! REST_REQUEST ) {
+		return;
+	}
+	$route = get_query_var( 'rest_route' );
+	if ( ! is_string( $route ) || ! preg_match( '~^/?wc/store/v[0-9]+/checkout(?:/|$)~', $route ) ) {
+		return;
+	}
+
     $chosen = WC()->session ? WC()->session->get( 'chosen_shipping_methods', array() ) : array();
     pilloway_checkout_flow_validate_shipping_quote( array( 'shipping_method' => $chosen ), $errors );
 }

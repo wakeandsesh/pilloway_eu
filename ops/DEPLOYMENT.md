@@ -7,7 +7,7 @@ EU обслуживается из named volume `pilloway_eu_wordpress_data`; up
 
 Для домена применить значения из `production.env.example`: PILLOWAY_HOME=https://pilloway.eu, WP_ENVIRONMENT_TYPE=production, WORDPRESS_DEBUG=0. Передать реальные пароли БД. Настроить DNS на целевой сервер, TLS на reverse proxy и доступ к WordPress только через этот proxy. PILLOWAY_HOME принимает только настроенный Host и задаёт HTTPS-ссылки. После импорта БД выполнить сериализованно-безопасный `wp search-replace 'http://127.0.0.1:8098' 'https://pilloway.eu' --all-tables-with-prefix --skip-columns=guid`, обновить home/siteurl и сбросить rewrite/cache. Пересоздать контейнер после изменения окружения.
 
-Платежи: только EUR. WayForPay доступен для всех поддерживаемых стран, включая UA; LiqPay и старый UA IBAN исключены. В production тестовые шлюзы скрыты. Требуются реальные WayForPay merchant/secret, testmode=no и HTTPS webhook.
+Платежи: только EUR. Текущий фильтр EU допускает LiqPay и банковский перевод ISI. Доступность зависит от настроек WooCommerce, а production исключает тестовые шлюзы. Перед релизом проверьте доступные способы и обратный вызов на тестовом аккаунте. Если требуется WayForPay, сначала согласуйте и обновите список разрешённых шлюзов.
 
 Аналитика: Meta ID задаётся WordPress option `pilloway_meta_pixel_id`; до предоставления EU ID скопированный UA ID не используется. CAPI token — только PILLOWAY_META_CAPI_TOKEN вне Git. GA4 — штатная настройка WooCommerce Google Analytics; EU GA4 ID ещё не предоставлен. TikTok ID не задан. GLA target audience содержит 27 стран ЕС.
 
@@ -34,7 +34,16 @@ Do not copy local `.env` or a local database URL unchanged to production; follow
 the database URL migration and verification steps above. No deployment performed.
 
 ## EUR-only migration
-Before updating an existing database, back it up and run `php ops/apply-pricing.php`, then `php ops/verify-pricing.php` and `php ops/generate-feed.php` inside the WordPress container. Importing the new final SQL already includes this migration. Product prices are native EUR; no currency plugin is required. Historical orders retain their original currency.
+For a database that still needs conversion to EUR, back it up and run `php ops/apply-pricing.php`, then `php ops/verify-pricing.php` and `php ops/generate-feed.php` inside the WordPress container. Importing the new final SQL already includes this migration. Product prices are native EUR; no currency plugin is required. Historical orders retain their original currency.
 
-## Market scope
-Billing and shipping are restricted to the 27 EU member states. Ukraine and all non-EU countries are excluded in settings, UI and server validation. When upgrading an existing DB run `php ops/restrict-eu-countries.php` and `php ops/disable-free-shipping.php`; the EUR migration also includes both settings. Do not change the merchant origin address merely to change customer destination lists.
+## Доставка
+
+Текущий код допускает самовывоз Nova Post в AT, CZ, DE, EE, ES, FR, HU, IT, LT, LV, NL, PL, RO, SK, GB и MD. Перед выпуском сверить зоны в WooCommerce с этим списком и проверить расчёт тарифа для реального тестового пункта выдачи. Скрипт `restrict-eu-countries.php` относится к старой схеме из 27 стран. Для существующего магазина использовать текущие зоны и проверять отсутствие бесплатных тарифов.
+
+## Обновление витрины и EU30
+
+1. На отдельной копии базы проверить три коллекции и связи Polylang для всех шести языков. Подтвердить текущие способы оплаты, зоны и параметры аналитики.
+2. Перед выкладкой сделать резервную копию БД и записать текущий Git-коммит. Синхронизировать код и медиа. Перенести семь новых файлов и манифест из `wp-content/uploads/pilloway-landing-webp` в существующий uploads-том.
+3. В контейнере EU запустить `php ops/apply-eu30.php --publish`. Команда создаёт или обновляет купон, публикует шесть связанных статей и сбрасывает кэш LiteSpeed. Без `--publish` новые статьи остаются черновиками. Повторный запуск сохраняет ID купона и статей.
+4. Проверить обычную и акционную цену с EU30, корзину, быстрый и обычный checkout, отправку оплаченной покупки и фид в EUR. Для теста провайдера использовать тестовые настройки отдельно от production.
+5. Для отката восстановить предыдущий Git-релиз и состояние настроек и записей кампании из резервной копии. Если кампания была добавлена впервые, перевести статьи в черновики и снять купон с публикации. Новые заказы сохранить. Очистить кэш.

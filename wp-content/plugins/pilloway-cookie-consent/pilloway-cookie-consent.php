@@ -22,8 +22,8 @@ final class Pilloway_Cookie_Consent {
 
 	public function enqueue_assets() {
 		$asset_url = trailingslashit( plugin_dir_url( __FILE__ ) ) . 'assets/';
-		wp_enqueue_style( 'pilloway-cookie-consent', $asset_url . 'consent.css', array(), '1.2.0' );
-		wp_enqueue_script( 'pilloway-cookie-consent', $asset_url . 'consent.js', array(), '1.2.0', true );
+		wp_enqueue_style( 'pilloway-cookie-consent', $asset_url . 'consent.css', array(), '1.5.0' );
+		wp_enqueue_script( 'pilloway-cookie-consent', $asset_url . 'consent.js', array(), '1.5.0', true );
 
 	}
 
@@ -142,6 +142,7 @@ final class Pilloway_Cookie_Consent {
 
 		?>
 		<div id="pilloway-consent-banner" class="pilloway-consent" hidden tabindex="-1" role="dialog" aria-live="polite" aria-label="<?php echo esc_attr( $strings['link_label'] ); ?>">
+			<button type="button" class="pilloway-consent__close" data-consent="essential" aria-label="<?php echo esc_attr( pilloway_eu_copy( 'Закрити', 'Закрыть' ) ); ?>">&times;</button>
 			<span class="pilloway-consent__text"><?php echo esc_html( $strings['text'] ); ?></span>
 			<span class="pilloway-consent__actions">
 				<button type="button" class="pilloway-consent__btn pilloway-consent__btn--accept" data-consent="all"><?php echo esc_html( $strings['accept'] ); ?></button>

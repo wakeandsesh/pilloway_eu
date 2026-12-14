@@ -13,7 +13,7 @@ add_action( 'template_redirect', static function () {
 	}
 
 	$templates = array( 'page-beauty-balance.php', 'page-correct-shape.php', 'page-family-dream.php' );
-	if ( ! in_array( get_page_template_slug( get_queried_object_id() ), $templates, true ) ) {
+	if ( ! pilloway_beauty_is_landing() && ! in_array( get_page_template_slug( get_queried_object_id() ), $templates, true ) ) {
 		return;
 	}
 
@@ -36,6 +36,10 @@ add_action( 'template_redirect', static function () {
 			continue;
 		}
 		$target = $upload_path . '/pilloway-landing-webp/' . $optimized;
+		// Attachment URLs now point to original.jpg.webp. Match the whole URL
+		// before the legacy .jpg key, otherwise strtr leaves a second .webp suffix.
+		$replacements[ $original . '.webp' ] = $target;
+		$replacements[ str_replace( '/', '\\/', $original . '.webp' ) ] = str_replace( '/', '\\/', $target );
 		$replacements[ $original ] = $target;
 		$replacements[ str_replace( '/', '\/', $original ) ] = str_replace( '/', '\/', $target );
 	}
