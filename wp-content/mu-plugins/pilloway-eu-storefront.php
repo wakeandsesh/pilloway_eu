@@ -61,11 +61,10 @@ add_filter( 'template_include', static function ( $template ) {
         return $template;
     }
     $id = get_queried_object_id();
-    $collection = get_page_template_slug( $id );
-    foreach ( [ 'correct-shape', 'family-dream' ] as $slug ) {
+    foreach ( [ 'beauty-balance', 'correct-shape', 'family-dream' ] as $slug ) {
         $file = 'page-' . $slug . '.php';
-        if ( $file === $collection || $id === pilloway_eu_page_id( $slug ) ) {
-            return __DIR__ . '/pilloway-collections/' . $file;
+        if ( $file === get_page_template_slug( $id ) || $id === pilloway_eu_page_id( $slug ) ) {
+            return WP_CONTENT_DIR . '/themes/pilloway/' . $file;
         }
     }
     return $template;

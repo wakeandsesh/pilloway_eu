@@ -141,6 +141,9 @@ return [
     'Промокод застосовано.' => [ 'en' => 'Promo code applied.', 'de' => 'Aktionscode angewendet.', 'fr' => 'Code promo appliqué.', 'pl' => 'Kod został zastosowany.' ],
     'Промокод видалено.' => [ 'en' => 'Promo code removed.', 'de' => 'Aktionscode entfernt.', 'fr' => 'Code promo retiré.', 'pl' => 'Kod został usunięty.' ],
     'Не вдалося оновити промокод. Перевірте код і спробуйте ще раз.' => [ 'en' => 'Could not update the promo code. Check the code and try again.', 'de' => 'Aktionscode konnte nicht aktualisiert werden. Prüfen Sie den Code und versuchen Sie es erneut.', 'fr' => 'Impossible de modifier le code promo. Vérifiez-le et réessayez.', 'pl' => 'Nie udało się zaktualizować kodu. Sprawdź kod i spróbuj ponownie.' ],
-    'Скопіювати промокод' => [ 'en' => 'Copy promo code', 'de' => 'Aktionscode kopieren', 'fr' => 'Copier le code promo', 'pl' => 'Skopiuj kod promocyjny' ],
-    'Промокод скопійовано.' => [ 'en' => 'Promo code copied.', 'de' => 'Aktionscode kopiert.', 'fr' => 'Code promo copié.', 'pl' => 'Skopiowano kod promocyjny.' ],
+    'Новорічний розпродаж за промокодом' => [ 'en' => 'New Year sale with promo code', 'de' => 'Neujahrsaktion mit Aktionscode', 'fr' => 'Offre du Nouvel An avec le code promo', 'pl' => 'Wyprzedaż noworoczna z kodem promocyjnym' ],
+    'Перейти до вмісту' => [ 'en' => 'Skip to content', 'de' => 'Zum Inhalt springen', 'fr' => 'Aller au contenu', 'pl' => 'Przejdź do treści' ],
+    'Beauty Balance® — ортопедична подушка з виїмкою під щоку. Сатин, ліоцел або шовкова суміш.' => [ 'en' => 'Beauty Balance® orthopedic pillow with a cheek recess. Choose cotton sateen, lyocell or a silk blend.', 'de' => 'Orthopädisches Beauty-Balance®-Kissen mit Wangenaussparung. Wählen Sie Satin, Lyocell oder Seidenmischung.', 'fr' => 'Oreiller orthopédique Beauty Balance® avec évidement pour la joue. Choisissez le satin, le lyocell ou un mélange de soie.', 'pl' => 'Poduszka ortopedyczna Beauty Balance® z wgłębieniem na policzek. Do wyboru satyna, lyocell lub mieszanka jedwabiu.' ],
+    'Знижка' => [ 'en' => 'Discount', 'de' => 'Rabatt', 'fr' => 'Remise', 'pl' => 'Rabat' ],
+    'Разом' => [ 'en' => 'Total', 'de' => 'Gesamt', 'fr' => 'Total', 'pl' => 'Razem' ],
 ];

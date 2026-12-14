@@ -7,6 +7,18 @@
     let pending = false;
 
     function render(form, cart) {
+        const summary = form.querySelector('.pw-cart-coupon-summary');
+        summary.replaceChildren();
+        if (cart.coupons?.length) {
+            const totals = cart.totals;
+            const formatter = new Intl.NumberFormat(config.locale, { style: 'currency', currency: totals.currency_code });
+            const money = amount => formatter.format(Number(amount) / 10 ** totals.currency_minor_unit);
+            const discount = document.createElement('p');
+            discount.textContent = config.discount + ' (' + cart.coupons.map(coupon => coupon.code.toUpperCase()).join(', ') + '): −' + money(totals.total_discount);
+            const total = document.createElement('strong');
+            total.textContent = config.total + ': ' + money(totals.total_price);
+            summary.append(discount, total);
+        }
         const list = form.querySelector('.pw-cart-coupons-applied');
         list.replaceChildren(...(cart.coupons ?? []).map(({ code }) => {
             const item = document.createElement('li');
@@ -72,6 +84,12 @@
 
     new MutationObserver(initialize).observe(document.body, { childList: true, subtree: true });
     initialize();
+    document.body.addEventListener('pilloway-cart-updated', () => {
+        if (!document.querySelector(forms)) return;
+        refresh().then(({ cart }) => {
+            if (!pending) document.querySelectorAll(forms).forEach(form => render(form, cart));
+        }).catch(() => {});
+    });
     document.addEventListener('submit', event => {
         if (!event.target.matches(forms)) return;
         event.preventDefault();

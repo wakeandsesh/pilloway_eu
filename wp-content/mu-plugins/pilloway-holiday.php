@@ -48,10 +48,6 @@ function pilloway_holiday_render( $html = '' ) {
         <?php if ( $promotion ) : ?>
         <p class="pw-holiday-sale"><?php echo esc_html( $tr( 'Новорічний розпродаж', 'Новогодняя распродажа' ) ); ?></p>
         <p class="pw-holiday-offer"><strong>−30%</strong> <?php echo esc_html( $tr( 'на подушки за промокодом', 'на подушки по промокоду' ) ); ?> <b><?php echo esc_html( PILLOWAY_EU_COUPON ); ?></b></p>
-        <?php $article = get_page_by_path( 'pilloway-new-year-' . pilloway_eu_language(), OBJECT, 'post' ); ?>
-        <?php if ( $article && 'publish' === $article->post_status ) : ?>
-            <a href="<?php echo esc_url( get_permalink( $article ) ); ?>"><?php echo esc_html( get_the_title( $article ) ); ?></a>
-        <?php endif; ?>
         <?php endif; ?>
         <a class="pw-holiday-choose" href="#pw-holiday-products"><?php echo esc_html( $tr( 'Обрати подушку', 'Выбрать подушку' ) ); ?> <?php echo pilloway_arrow( 'down' ); ?></a>
       </div>

@@ -86,10 +86,6 @@ add_filter( 'the_content', static function ( $content ) {
                             <?php if ( null !== $from_promo ) : ?><span class="bb-tag"><img src="<?php echo esc_url( plugins_url( 'pilloway-beauty/coupon-mark.webp', __FILE__ ) ); ?>" alt="" width="19" height="19"><span><strong>−30%</strong> <?php echo esc_html( $promo_label ); ?> <span class="bb-coupon-badge"><?php echo esc_html( PILLOWAY_EU_COUPON ); ?></span></span></span><?php endif; ?>
                         </div>
                     <?php endif; ?>
-                    <?php if ( null !== $from_promo ) : ?>
-                        <button type="button" data-bb-copy disabled><?php echo esc_html( $tr( 'Скопіювати промокод', 'Скопировать промокод' ) ); ?></button>
-                        <span class="bb-copy-status" role="status" data-success="<?php echo esc_attr( $tr( 'Промокод скопійовано.', 'Промокод скопирован.' ) ); ?>"></span>
-                    <?php endif; ?>
                     <a class="bb-button" href="#choose-pillow"><?php echo esc_html( $cta ); ?><?php echo pilloway_arrow( 'right' ); ?></a>
                     <p class="bb-hero-note"><?php echo esc_html( $materials['satin'][0] . ' · Lyocell · ' . $materials['silk'][0] ); ?></p>
                 </div>
@@ -212,10 +208,6 @@ add_filter( 'the_content', static function ( $content ) {
             <script type="application/ld+json"><?php echo wp_json_encode( $schema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?></script>
         <?php endif; ?>
         <?php require __DIR__ . '/pilloway-beauty/sections.php'; ?>
-        <?php $certificate_id = pilloway_eu_page_id( 'patenty-ta-sertyfikaty' ); ?>
-        <?php if ( $certificate_id ) : ?>
-            <p class="bb-section"><a href="<?php echo esc_url( get_permalink( $certificate_id ) ); ?>"><?php echo esc_html( $tr( 'Патенти та сертифікати продукції', 'Патенты и сертификаты продукции' ) ); ?></a></p>
-        <?php endif; ?>
         <?php if ( $from ) : ?>
             <div class="bb-sticky" hidden>
                 <div class="bb-sticky-price">

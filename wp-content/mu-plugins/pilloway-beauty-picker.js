@@ -3,19 +3,6 @@
     if (!root) return;
     const config = JSON.parse(root.querySelector('.bb-data').textContent);
     const money = new Intl.NumberFormat(config.locale, { style: 'currency', currency: config.currency, minimumFractionDigits: config.decimals, maximumFractionDigits: config.decimals });
-    const copy = document.querySelector('[data-bb-copy]');
-    if (copy && navigator.clipboard) {
-        copy.disabled = false;
-        copy.addEventListener('click', async () => {
-            const message = document.querySelector('.bb-copy-status');
-            try {
-                await navigator.clipboard.writeText(config.coupon);
-                message.textContent = message.dataset.success;
-            } catch {
-                message.textContent = config.coupon;
-            }
-        });
-    }
     let nonce = config.nonce;
 
     const sticky = root.querySelector('.bb-sticky');

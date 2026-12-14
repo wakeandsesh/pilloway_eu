@@ -64,6 +64,7 @@
         render();
         const finish = () => {
             requests--;
+            document.body.dispatchEvent(new CustomEvent('pilloway-cart-updated'));
             requestAnimationFrame(() => requestAnimationFrame(render));
         };
         try {

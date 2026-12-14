@@ -12,7 +12,7 @@ function pilloway_eu_coupon_form(): string {
         . '<span class="pw-cart-coupon-row"><input name="coupon_code" maxlength="100" autocomplete="off" required placeholder="'
         . esc_attr( PILLOWAY_EU_COUPON ) . '"><button type="submit">' . esc_html( $apply )
         . '</button></span></label><p class="pw-cart-coupon-status" role="status"></p>'
-        . '<ul class="pw-cart-coupons-applied"></ul></form>';
+        . '<div class="pw-cart-coupon-summary"></div><ul class="pw-cart-coupons-applied"></ul></form>';
 }
 
 add_filter( 'render_block_woocommerce/mini-cart-footer-block', static function ( $html ) {
@@ -28,6 +28,15 @@ add_action( 'wp', static function () {
     }
 } );
 
+add_action( 'wp_body_open', static function () {
+    if ( ! pilloway_eu_coupon() ) {
+        return;
+    }
+    echo '<div class="pw-promo-ribbon"><span aria-hidden="true">❄</span><strong>−30%</strong><span>'
+        . esc_html( pilloway_eu_copy( 'Новорічний розпродаж за промокодом', 'Новогодняя распродажа по промокоду' ) )
+        . '</span><b>' . esc_html( PILLOWAY_EU_COUPON ) . '</b><span aria-hidden="true">❄</span></div>';
+}, 30 );
+
 add_action( 'wp_enqueue_scripts', static function () {
     if ( ! pilloway_eu_coupon() ) {
         return;
@@ -36,6 +45,9 @@ add_action( 'wp_enqueue_scripts', static function () {
     wp_enqueue_script( 'pilloway-cart-promo', plugins_url( 'pilloway-cart-promo.js', __FILE__ ), [], filemtime( __DIR__ . '/pilloway-cart-promo.js' ), true );
     wp_localize_script( 'pilloway-cart-promo', 'pillowayCartPromo', [
         'api' => rest_url( 'wc/store/v1/cart' ),
+        'locale' => str_replace( '_', '-', get_locale() ),
+        'discount' => pilloway_eu_copy( 'Знижка', 'Скидка' ),
+        'total' => pilloway_eu_copy( 'Разом', 'Итого' ),
         'remove' => pilloway_eu_copy( 'Видалити', 'Удалить' ),
         'applied' => pilloway_eu_copy( 'Промокод застосовано.', 'Промокод применён.' ),
         'removed' => pilloway_eu_copy( 'Промокод видалено.', 'Промокод удалён.' ),
