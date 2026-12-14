@@ -4,6 +4,44 @@
  */
 defined( 'ABSPATH' ) || exit;
 
+/** WooCommerce needs its default term, but it is not a storefront collection. */
+function pilloway_catalog_is_uncategorized_product_term( WP_Term $term ): bool {
+    $default_id = (int) get_option( 'default_product_cat' );
+    if ( ! $default_id || 'product_cat' !== $term->taxonomy ) {
+        return false;
+    }
+    if ( $default_id === $term->term_id ) {
+        return true;
+    }
+    if ( function_exists( 'pll_get_term_translations' )
+        && in_array( $term->term_id, array_map( 'intval', pll_get_term_translations( $default_id ) ), true ) ) {
+        return true;
+    }
+
+    // Polylang can create a language-suffixed copy without linking it to the original term.
+    $default = get_term( $default_id, 'product_cat' );
+    if ( ! $default instanceof WP_Term ) {
+        return false;
+    }
+    return in_array( $term->slug, array_map(
+        static fn( $language ) => $default->slug . '-' . $language,
+        [ 'uk', 'ru', 'en', 'pl', 'fr', 'de' ]
+    ), true );
+}
+
+add_action( 'template_redirect', static function () {
+    if ( ! is_tax( 'product_cat' ) ) {
+        return;
+    }
+    $term = get_queried_object();
+    if ( $term instanceof WP_Term && pilloway_catalog_is_uncategorized_product_term( $term ) ) {
+        $home = function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' );
+        if ( wp_safe_redirect( $home ?: home_url( '/' ) ) ) {
+            exit;
+        }
+    }
+}, 5 );
+
 function pilloway_catalog_get_current_language_header_categories(): array {
 	if ( ! function_exists( 'pll_current_language' ) || ! function_exists( 'pll_get_term_language' ) || ! taxonomy_exists( 'product_cat' ) ) {
 		return array();
@@ -31,7 +69,8 @@ function pilloway_catalog_get_current_language_header_categories(): array {
 		array_filter(
 			$terms,
 			static function ( $term ) use ( $language ): bool {
-				return $term instanceof WP_Term && $language === pll_get_term_language( $term->term_id, 'slug' );
+				return $term instanceof WP_Term && $language === pll_get_term_language( $term->term_id, 'slug' )
+					&& ! pilloway_catalog_is_uncategorized_product_term( $term );
 			}
 		)
 	);
