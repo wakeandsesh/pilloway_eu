@@ -34,6 +34,11 @@ function pilloway_eu_phone_normalize( string $value, string $region = '' ): stri
     return $util->isValidNumber( $number ) ? $util->format( $number, \libphonenumber\PhoneNumberFormat::E164 ) : '';
 }
 
+function pilloway_eu_phone_default_region( string $language = '' ): string {
+    $defaults = [ 'uk' => 'UA', 'ru' => 'UA', 'en' => 'GB', 'pl' => 'PL', 'fr' => 'FR', 'de' => 'DE' ];
+    return $defaults[ $language ?: pilloway_eu_language() ] ?? 'GB';
+}
+
 function pilloway_eu_phone_copy( string $language = '' ): array {
     $copy = [
         'uk' => [ 'Код країни телефону', 'Міжнародний номер', 'Вкажіть дійсний номер телефону з кодом країни або виберіть країну номера.', 'Для зв’язку щодо доставки.', 'Зателефонуємо, щоб підтвердити замовлення.' ],
@@ -49,7 +54,9 @@ function pilloway_eu_phone_copy( string $language = '' ): array {
 add_filter( 'woocommerce_checkout_posted_data', static function ( array $data ): array {
     $region = isset( $_POST['pilloway_phone_region'] ) && is_string( $_POST['pilloway_phone_region'] )
         ? sanitize_text_field( wp_unslash( $_POST['pilloway_phone_region'] ) )
-        : (string) ( $data['billing_country'] ?? '' );
+        : pilloway_eu_phone_default_region( isset( $_POST['pilloway_phone_language'] ) && is_string( $_POST['pilloway_phone_language'] )
+            ? sanitize_key( wp_unslash( $_POST['pilloway_phone_language'] ) )
+            : '' );
     $normalized = pilloway_eu_phone_normalize( (string) ( $data['billing_phone'] ?? '' ), $region );
     if ( '' !== $normalized ) {
         $data['billing_phone'] = $normalized;
@@ -90,6 +97,7 @@ add_action( 'wp_enqueue_scripts', static function () {
         'regions' => $codes,
         'flags' => plugins_url( "$folder/flags/", __FILE__ ),
         'lang' => pilloway_eu_language(),
+        'defaultRegion' => pilloway_eu_phone_default_region(),
         'copy' => pilloway_eu_phone_copy(),
     ] );
 }, 15 );

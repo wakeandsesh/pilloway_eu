@@ -2,15 +2,16 @@
     const settings = window.pillowayEuPhoneOptions;
     if (!settings) return;
 
-    const { regions, flags, lang, copy } = settings;
+    const { regions, flags, lang, defaultRegion, copy } = settings;
     const states = new WeakMap();
+    const compactNumber = value => value.trim().replace(/[\s().\u2010-\u2015-]+/gu, '');
     const names = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames([lang], { type: 'region' }) : null;
     const ordered = Object.entries(regions).map(([region, data]) => ({
         region, code: data.code, name: names?.of(region) || data.name,
     })).sort((a, b) => a.name.localeCompare(b.name, lang));
 
     function internationalRegion(value) {
-        const number = value.trim().replace(/[\s().\u2010-\u2015-]+/gu, '');
+        const number = compactNumber(value);
         if (!/^(?:\+|00)/.test(number)) return null;
         const digits = number.replace(/^(?:\+|00)/, '');
         return ordered.find(({ code }) => digits.startsWith(code))?.region ?? '';
@@ -19,9 +20,6 @@
     function attach(input) {
         if (!input || states.has(input)) return;
         const quick = input.name === 'phone';
-        const defaults = { uk: 'UA', ru: 'UA', en: 'GB', pl: 'PL', fr: 'FR', de: 'DE' };
-        const delivery = quick ? '' : document.querySelector('#billing_country')?.value;
-        const initial = regions[delivery] ? delivery : defaults[lang] || 'GB';
         const wrapper = document.createElement('div');
         wrapper.className = 'pw-phone-field';
         const picker = document.createElement('button');
@@ -64,7 +62,7 @@
         input.maxLength = 64;
         input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), hint.id].filter(Boolean).join(' '));
 
-        const state = { select, automatic: true, code: '', update: null };
+        const state = { select, code: '' };
         states.set(input, state);
 
         function update(region, insertCode = false) {
@@ -78,8 +76,7 @@
             picker.setAttribute('aria-label', copy.countryLabel + ': ' + name + ' ' + state.code);
             if (insertCode && data) input.value = state.code + ' ';
         }
-        state.update = update;
-        update(internationalRegion(input.value) ?? initial, !input.value.trim());
+        update(internationalRegion(input.value) ?? defaultRegion, !input.value.trim());
 
         function close(restoreFocus = false) {
             menu.hidden = true;
@@ -103,7 +100,6 @@
                     icon.src = flags + region.toLowerCase() + '.svg';
                     option.append(icon, document.createTextNode('+' + code));
                     option.addEventListener('click', () => {
-                        state.automatic = false;
                         const current = input.value.trim();
                         const previous = state.code;
                         const national = previous && current.startsWith(previous)
@@ -142,6 +138,17 @@
         wrapper.addEventListener('focusout', event => {
             if (!wrapper.contains(event.relatedTarget)) close();
         });
+        input.addEventListener('paste', event => {
+            const pasted = (event.clipboardData?.getData('text') ?? '').trim().replace(/^tel:/i, '');
+            const number = compactNumber(pasted);
+            if (!/^(?:\+|00)?[0-9]{7,15}$/.test(number)) return;
+
+            // Replace the whole field for a complete number so the suggested code is never duplicated.
+            event.preventDefault();
+            input.value = pasted.replace(/^00[\s-]*/, '+');
+            input.setSelectionRange(input.value.length, input.value.length);
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+        });
         input.addEventListener('input', () => {
             input.setCustomValidity('');
             const region = internationalRegion(input.value);
@@ -149,21 +156,12 @@
         });
     }
 
-    document.addEventListener('change', event => {
-        if (!event.target.matches?.('#billing_country')) return;
-        const input = document.getElementById('billing_phone');
-        const state = states.get(input);
-        if (state?.automatic && regions[event.target.value] && (!input.value.trim() || input.value.trim() === state.code)) {
-            state.update(event.target.value, true);
-        }
-    });
-
     document.addEventListener('submit', event => {
         const input = event.target.querySelector?.('#billing_phone, #pilloway-qc-phone');
         const state = states.get(input);
         if (!state) return;
         const raw = input.value.trim();
-        const compact = raw.replace(/[\s().\u2010-\u2015-]+/gu, '');
+        const compact = compactNumber(raw);
         const international = /^(?:\+|00)/.test(compact);
         const digits = compact.replace(/^(?:\+|00)/, '');
         const valid = /^\d{4,15}$/.test(digits) && (international || state.select.value);
