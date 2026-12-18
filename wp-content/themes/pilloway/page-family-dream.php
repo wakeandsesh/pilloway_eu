@@ -37,7 +37,7 @@ $fd_image = static function (string $filename, string $alt, int $width, int $hei
 // Find current published UK Family Dream pillows from the live catalogue; no product IDs or prices are embedded in the landing page.
 global $wpdb;
 $fd_product_ids = $wpdb->get_col(
-    "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status = 'publish' AND post_title LIKE '%Family Dream%' ORDER BY ID DESC LIMIT 250"
+    "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status = 'publish' AND post_title LIKE '%Family Dream%' ORDER BY ID DESC"
 );
 $fd_products_by_size = [];
 $fd_color_keys = [
@@ -189,6 +189,7 @@ $fd_footer_markup = ob_get_clean();
 <div class="wp-site-blocks">
 <header class="wp-block-template-part"><?php echo $fd_header_markup; ?></header>
 <main id="fd-main" class="fd-landing__main">
+<?php if (function_exists("pwq_banner")) pwq_banner(); ?>
 <?php if ( function_exists( 'pilloway_holiday_render' ) ) { echo pilloway_holiday_render(); } ?>
     <section class="fd-hero" aria-labelledby="fd-title">
         <div class="fd-container fd-hero__grid">

@@ -269,6 +269,7 @@ $cs_footer_markup = ob_get_clean();
 <?php echo $cs_header_markup; ?>
 </header>
 <main id="wp--skip-link--target" class="cs-landing__main">
+<?php if (function_exists("pwq_banner")) pwq_banner(); ?>
 <?php if ( function_exists( 'pilloway_holiday_render' ) ) { echo pilloway_holiday_render(); } ?>
     <section class="cs-hero" aria-labelledby="cs-page-title">
         <div class="cs-hero__inner">

@@ -1,61 +1,76 @@
-/* One responsive winter scene, five independently accessible product links. */
-.pw-holiday{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;margin:20px auto 32px!important;min-height:620px;padding:45px 34px;max-width:1320px;border-radius:24px;background:radial-gradient(ellipse at 70% 40%,#42654b88,transparent 65%),linear-gradient(135deg,#10382c,#1e4939);color:#fff9e9;font-family:Manrope,sans-serif}
-.pw-holiday *{box-sizing:border-box}.pw-holiday-intro{position:relative;z-index:3;width:29%;padding-top:75px}.pw-holiday-eyebrow{text-transform:uppercase;letter-spacing:.12em;color:#e5cc91;font-size:11px;font-weight:750;margin:0 0 14px}.pw-holiday h2{color:inherit;font-size:clamp(27px,3.2vw,43px);line-height:1.13;margin:0 0 15px}.pw-holiday-intro>p{margin:14px 0}.pw-holiday-intro>p:not(.pw-holiday-eyebrow){font-size:15px}.pw-holiday-offer{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px!important;line-height:1.4}.pw-holiday-offer>strong{display:block;width:100%;font-size:58px;color:#f2d591;line-height:1.05}.pw-holiday-offer>b{background:#f1dba4;color:#173d2c;border-radius:6px;padding:3px 9px}
-.pw-holiday-santa{position:absolute;z-index:1;right:3%;top:125px;width:28%;height:440px;object-fit:contain;transform-origin:65% 85%;animation:pw-holiday-breathe 7s ease-in-out infinite;pointer-events:none}
-.pw-holiday-products{position:absolute;inset:20px 2% 20px 32%;z-index:2}.pw-holiday-products:before{content:'';position:absolute;inset:45px 13% 50px 8%;border:1px solid #edcf8b66;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 22px #f1cb6320,inset 0 0 20px #f1cb6315;pointer-events:none}
-.pw-holiday-product{position:absolute;display:flex;flex-direction:column;align-items:center;width:29%;min-width:0;text-align:center;color:#fff9e9!important;text-decoration:none!important;padding:4px;border-radius:14px;background:transparent;transition:background .15s ease}.pw-holiday-product:hover{background:#ffffff0c}.pw-holiday-product:focus-visible{outline:2px solid #f5d794;outline-offset:3px}.pw-holiday-object{display:block;width:100%;aspect-ratio:1.3;background-image:url('pilloway-holiday/products.webp');background-repeat:no-repeat;background-size:300% 200%;filter:drop-shadow(0 10px 10px #0003)}
-.pw-holiday-product-0{left:0;top:18px}.pw-holiday-product-0 .pw-holiday-object{background-position:0 0}.pw-holiday-product-1{left:35%;top:0}.pw-holiday-product-1 .pw-holiday-object{background-position:50% 0}.pw-holiday-product-2{left:6%;top:245px}.pw-holiday-product-2 .pw-holiday-object{background-position:100% 0}.pw-holiday-product-3{left:38%;top:350px}.pw-holiday-product-3 .pw-holiday-object{background-position:0 100%}.pw-holiday-product-4{right:0;top:15px}.pw-holiday-product-4 .pw-holiday-object{background-position:50% 100%}
-.pw-holiday-purpose{font-size:15px;line-height:1.25;font-weight:800;color:#f7dfa8;text-shadow:0 2px 4px #143c30}.pw-holiday-product strong{font-size:11px;line-height:1.4;margin-top:4px}.pw-holiday-product small{font-size:11px;line-height:1.35;color:#dfebdf;max-width:23ch;margin-top:3px}.pw-holiday-link{display:inline-block;font-size:11px;line-height:1.4;font-weight:750;color:#ffe1a2;margin-top:5px;border-bottom:1px solid #e7cc8c77}
-.pw-holiday-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4;color:#dceef1}.pw-holiday-snow svg{position:absolute;top:-35px;left:calc(4% + var(--flake)*11%);width:calc(13px + var(--flake)*1.5px);height:auto;opacity:.22;animation:pw-holiday-snow var(--snow-duration,24s) linear infinite;animation-delay:var(--snow-delay,-5s)}
-@keyframes pw-holiday-snow{from{transform:translate3d(0,-25px,0) rotate(0deg)}to{transform:translate3d(22px,900px,0) rotate(100deg)}}@keyframes pw-holiday-breathe{50%{transform:translateY(-3px) rotate(.5deg)}}
-@media(max-width:760px){.pw-holiday{margin:12px 10px 24px!important;padding:23px 17px 0;min-height:735px;border-radius:19px}.pw-holiday-intro{width:100%;padding:0;text-align:center}.pw-holiday h2{font-size:29px;max-width:19ch;margin:0 auto 8px}.pw-holiday-eyebrow{font-size:10px;margin-bottom:9px;letter-spacing:.08em}.pw-holiday-intro>p{margin:9px 0}.pw-holiday-intro>p:not(.pw-holiday-eyebrow){font-size:13px}.pw-holiday-offer{justify-content:center;font-size:12px!important}.pw-holiday-offer>strong{width:auto;font-size:34px}.pw-holiday-products{inset:230px 10px 10px}.pw-holiday-products:before{inset:25px 10% 25px;border-radius:50%;transform:rotate(-18deg)}.pw-holiday-product{width:43%;padding:2px}.pw-holiday-object{aspect-ratio:1.5}.pw-holiday-product-0{left:0;top:0}.pw-holiday-product-1{left:auto;right:0;top:0}.pw-holiday-product-2{left:0;top:162px}.pw-holiday-product-3{left:auto;right:0;top:270px}.pw-holiday-product-4{left:5%;right:auto;top:345px}.pw-holiday-santa{right:4%;top:350px;width:45%;height:240px}.pw-holiday-purpose{font-size:13px}.pw-holiday-product strong{font-size:10px}.pw-holiday-product small{font-size:10px;line-height:1.3}.pw-holiday-link{font-size:11px}}
-@media(max-width:359px){.pw-holiday{min-height:730px;padding-inline:12px}.pw-holiday h2{font-size:26px}.pw-holiday-purpose{font-size:12px}.pw-holiday-product small{font-size:9px}.pw-holiday-products{top:235px}.pw-holiday-product-4{top:345px}.pw-holiday-object{aspect-ratio:1.35}}
-@media(min-width:761px) and (max-width:1000px){.pw-holiday{padding-inline:22px}.pw-holiday-intro{width:30%}.pw-holiday-purpose{font-size:13px}.pw-holiday-product small{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.pw-holiday-snow{display:none}.pw-holiday-santa{animation:none}.pw-holiday-product{transition:none}}
+body:has(.pw-holiday) .pw-promo-ribbon{display:none!important}
+main:has(.pw-holiday){padding-block:0!important;margin-top:0!important;row-gap:0!important}
+main:has(.pw-holiday)>.wp-block-shortcode{margin-block:0!important}
+.pw-holiday{width:100%!important;max-width:none!important;margin:0!important;background:#faf7f6;color:#910418;font-family:PWManrope,Manrope,Arial,sans-serif}
+.pw-holiday *{box-sizing:border-box}
 
-/* Square atlas cells preserve physical pillow proportions. */
-.pw-holiday-object{width:90%;max-width:170px;aspect-ratio:1}
-@media(max-width:760px){.pw-holiday-object{width:78%;max-width:108px;aspect-ratio:1}}
 
-/* Keep product captions clear of the character and scene edges. */
-@media(min-width:761px){.pw-holiday{min-height:680px}.pw-holiday-santa{top:300px;height:330px;right:0;width:27%}.pw-holiday-product-3{top:365px}}
-@media(max-width:760px){.pw-holiday{min-height:800px}.pw-holiday-santa{top:405px;height:180px;right:4%;width:44%}.pw-holiday-product-3{top:330px}.pw-holiday-product-4{top:345px}}
 
-/* Editorial product grid: no card fills, character has its own clear header area. */
-.pw-holiday{min-height:0;padding:34px 30px 28px}.pw-holiday-intro{width:68%;padding-top:0;min-height:260px}.pw-holiday h2{max-width:20ch}.pw-holiday-offer>strong{width:auto}.pw-holiday-santa{top:10px;right:3%;width:27%;height:270px}.pw-holiday-products{position:relative;inset:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;align-items:stretch}.pw-holiday-products:before{display:none}.pw-holiday-product{position:relative!important;inset:auto!important;width:100%;padding:4px 2px 8px;align-items:center;min-width:0;background:none!important}.pw-holiday-object{width:100%;max-width:190px;aspect-ratio:1}.pw-holiday-purpose{font-size:17px;line-height:1.35;margin-top:8px}.pw-holiday-product strong{font-size:13px;margin-top:7px}.pw-holiday-product small{font-size:13px;line-height:1.45;margin:6px 0 10px}.pw-holiday-link{font-size:14px;margin-top:auto;padding-top:5px}
-@media(max-width:760px){.pw-holiday{min-height:0;padding:22px 15px 18px}.pw-holiday-intro{width:68%;min-height:235px;text-align:left;padding-top:0}.pw-holiday h2{font-size:27px;max-width:16ch;margin-left:0}.pw-holiday-offer{justify-content:flex-start}.pw-holiday-offer>strong{font-size:37px}.pw-holiday-santa{top:20px;right:-3px;width:33%;height:205px}.pw-holiday-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 14px}.pw-holiday-product{display:flex!important;grid-column:auto!important}.pw-holiday-object{width:100%;max-width:160px;aspect-ratio:1}.pw-holiday-purpose{font-size:15px}.pw-holiday-product strong,.pw-holiday-product small{font-size:12px}.pw-holiday-product:last-child{grid-column:1/-1!important;width:65%;justify-self:center}.pw-holiday-product:last-child .pw-holiday-object{max-width:155px}.pw-holiday-link{font-size:13px}}
-@media(max-width:359px){.pw-holiday{padding-inline:12px}.pw-holiday h2{font-size:24px}.pw-holiday-intro{min-height:255px}.pw-holiday-santa{height:190px;top:28px}.pw-holiday-products{gap:20px 12px}.pw-holiday-purpose{font-size:14px}}
+.pw-scene{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:clamp(340px,56svh,680px);padding:3% 4% 4%;background:#f7f6f7;overflow:hidden}
+.pw-scene picture,.pw-scene img{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.pw-scene img{object-fit:cover;object-position:80% 44%}
+.pw-scene .pw-sale{margin:0 0 1em;text-transform:uppercase;letter-spacing:.15em;font-size:clamp(12px,1.45vw,22px);font-weight:800}
+#pw-holiday-title{margin:0;width:51%;font:800 clamp(29px,min(4.5vw,7svh),80px)/1.04 PWManrope,Manrope,Arial,sans-serif;color:#870219;letter-spacing:-.045em;text-wrap:balance}
+.pw-discount{font-size:clamp(62px,min(10vw,14svh),162px);font-weight:800;line-height:1.08;letter-spacing:-.06em;color:#b90018;margin:1% 0}
+.pw-code{border:1.5px solid;border-radius:50px;padding:.24em .85em;font-size:clamp(15px,1.75vw,28px);line-height:1.25;background:#fff9}
+.pw-holiday .pw-choose{display:inline-flex;align-items:center;gap:.65em;background:linear-gradient(#e20a22,#ae0014);color:white!important;text-decoration:none!important;font-size:clamp(16px,1.75vw,25px);font-weight:750;line-height:1.2;border-radius:60px;padding:.72em 1.45em;margin-top:2.3%;box-shadow:0 5px 16px #ae001427}
+.pw-holiday a:focus-visible{outline:3px solid #2365af;outline-offset:2px}
+.pw-holiday .pw-choose:hover{background:#940017}
+.pw-holiday-products{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,18px);margin:-1.5vw 1.5vw 0;padding:10px 0 18px;scroll-margin-top:90px}
+.pw-holiday .pw-holiday-product{background:linear-gradient(#f9f8f8,white);border:1px solid white;border-radius:18px;padding:0 8% 1em;color:#181414!important;text-decoration:none!important;font-size:clamp(14px,1.4vw,23px);font-weight:750;line-height:1.18;letter-spacing:-.025em;box-shadow:0 3px 14px #4c142112}
+.pw-holiday .pw-holiday-product:hover{border-color:#bf0a24;color:#990516!important}
+.pw-holiday-object{display:block;width:min(100%,19svh);aspect-ratio:1;margin:auto;background:url(pilloway-holiday/products.webp) no-repeat 0 0 /300% 200%;filter:drop-shadow(0 6px 5px #30131820)}
+.pw-holiday-product-1 .pw-holiday-object{background-position:50% 0}
+.pw-holiday-product-2 .pw-holiday-object{background-position:100% 0}
+.pw-holiday-product-3 .pw-holiday-object{background-position:0 100%}
+.pw-holiday-product-4 .pw-holiday-object{background-position:50% 100%}
+.pw-next{display:none}
+@media(min-width:661px){
+ .pw-scene{min-height:min(53vw,58svh)}
+ .pw-scene img{width:auto;max-width:100%;left:auto;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 42%)}
+}
+@media(max-width:660px){
 
-@media(max-width:760px){.pw-holiday-intro{min-height:215px}.pw-holiday-object{max-width:120px}.pw-holiday-products{gap:18px 14px}.pw-holiday-purpose{margin-top:3px}.pw-holiday-product small{margin:5px 0 6px}.pw-holiday-link{padding-top:2px}.pw-holiday-product:last-child{width:100%;display:grid!important;grid-template-columns:43% 1fr;column-gap:12px;text-align:left;align-items:center}.pw-holiday-product:last-child .pw-holiday-object{grid-column:1;grid-row:1/5;max-width:135px;justify-self:center}.pw-holiday-product:last-child .pw-holiday-link{justify-self:start}}
 
-/* Edge-to-edge seasonal section with consistent internal spacing. */
-.pw-holiday{width:100%!important;max-width:none!important;margin:0!important;padding:20px!important;border-radius:0}
-.pw-holiday-intro{min-height:240px}
-.pw-holiday-products{gap:20px}
-.pw-holiday + .pilloway-collections{margin-top:0!important}
-body:has(.pw-holiday) main:has(.pw-holiday){padding-top:0!important;padding-bottom:0!important;margin-top:0!important;row-gap:0!important}
-body:has(.pw-holiday) main:has(.pw-holiday)>.wp-block-shortcode{margin-block:0!important}
-@media(max-width:760px){.pw-holiday{width:100%!important;padding:20px!important;margin:0!important;border-radius:0}.pw-holiday-intro{min-height:210px}.pw-holiday-products{gap:20px 14px}}
+ .pw-scene{justify-content:flex-start;min-height:min(100vw,49svh);padding:5vw 4vw 12vw}
+ .pw-scene img{object-position:right 50%}
+ .pw-scene .pw-sale{font-size:clamp(10px,3vw,15px);margin-bottom:2.6vw;letter-spacing:.13em}
+ #pw-holiday-title{width:83%;font-size:clamp(24px,7vw,39px)}
+ .pw-discount{font-size:14vw;margin:2vw 0}
+ .pw-code{font-size:3.15vw;padding:.34em .6em}
+ .pw-holiday .pw-choose{margin-top:4vw;font-size:3.6vw;min-height:42px;padding:.65em 1em;gap:.35em;border:1px solid white}
+ .pw-holiday-products{grid-template-columns:1fr;gap:4px;padding:0 0 10px;margin:-2vw 2vw 0}
+ .pw-holiday .pw-holiday-product{display:grid;grid-template-columns:26% 1fr 16px;gap:3%;align-items:center;padding:3px 3% 3px 1%;font-size:clamp(13px,3.65vw,17px);border-radius:14px;min-height:54px}
+ .pw-holiday-object{width:min(100%,8svh);margin:auto}
+ .pw-next{display:block;font:26px/1 Arial}
+}
 
-.pw-holiday-certificates{display:inline-block;color:#f4dba0!important;text-underline-offset:4px;font-size:14px;line-height:1.5;margin-bottom:8px}.pw-holiday-certificates:focus-visible{outline:2px solid #f4dba0;outline-offset:3px}.pw-holiday-product strong{margin-bottom:14px}.pw-holiday-purpose{font-size:18px}.pw-holiday-intro{min-height:250px}@media(max-width:760px){.pw-holiday-purpose{font-size:15px;line-height:1.4}.pw-holiday-certificates{font-size:12px}.pw-holiday-intro{min-height:250px}.pw-holiday h2{font-size:26px}}@media(max-width:359px){.pw-holiday h2{font-size:23px}.pw-holiday-purpose{font-size:14px}}
+@font-face{font-family:PWManrope;src:url(../themes/pilloway/assets/fonts/manrope/Manrope-VariableFont_wght.woff2) format("woff2");font-weight:200 800;font-display:swap}
+.pw-teaser{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:110px;padding:12px 9% 12px 24%;background:linear-gradient(105deg,#51000e,#76041b,#50000e);color:white;font:550 clamp(16px,1.23vw,20px)/1.4 PWManrope,Arial,sans-serif}
+.pw-teaser:before{content:"";position:absolute;left:12%;top:50%;transform:translate(-50%,-50%);width:min(18%,160px);aspect-ratio:166/101;background:url(pilloway-holiday/pillow.png) center/contain no-repeat;clip-path:url(#pw-contour)}
+.pw-teaser:after{content:"";position:absolute;inset:0 0 0 auto;width:8%;background:url(pilloway-holiday/edge.png) right center/100% 100% no-repeat;mask-image:linear-gradient(270deg,black 65%,transparent)}
+.pw-teaser strong{display:block;font:800 clamp(23px,2.35vw,40px)/1.2 PWManrope,Arial,sans-serif;letter-spacing:-.025em;margin-bottom:5px}
+.pw-holiday .pw-find{display:inline-flex;gap:.7em;align-items:center;white-space:nowrap;padding:.75em 1.25em;background:linear-gradient(120deg,#fff9ee,#ffe7d1);border-radius:14px;color:#720016!important;text-decoration:none!important;font-size:clamp(16px,1.5vw,24px);font-weight:800}
+.pw-holiday .pw-arrow{display:block;width:1.2em;height:1.2em;transition:transform .2s}
+.pw-holiday a:hover .pw-arrow{transform:translateX(3px)}
+.pw-holiday .pw-holiday-purpose{line-height:1.34;letter-spacing:-.01em;font-weight:700;font-size:max(15px,1em)}
+html:has(.pw-match[open]){overflow:hidden}
+.pw-holiday .pw-match{box-sizing:border-box;width:min(470px,94vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;margin:auto;border:0;border-radius:24px;padding:clamp(14px,4vw,26px);background:#fffcfa;color:#690d20;font:700 16px/1.3 PWManrope,Arial,sans-serif;text-align:left;box-shadow:0 24px 90px #34051144}
+.pw-match::backdrop{background:#28091180;backdrop-filter:blur(4px)}
+.pw-match form{float:right;margin:0}
+.pw-match form button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#f6e9e7;color:#750e22;font:24px/1 Arial;cursor:pointer}
+.pw-match :focus-visible{outline:2px solid #970c27;outline-offset:2px}
+.pw-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;container-type:size;mask-image:linear-gradient(90deg,transparent 25%,black 60%)}
+.pw-snow i{position:absolute;top:-30px;color:white;font-style:normal;text-shadow:0 0 4px #fff;animation:pw-fall linear infinite}
+@keyframes pw-fall{0%{transform:translate(-15px,0)}50%{transform:translate(18px,55cqh) rotate(95deg)}100%{transform:translate(-8px,calc(100cqh + 55px)) rotate(200deg)}}
+@media(max-width:900px){
+.pw-teaser{display:block;padding:14px 12px 14px 25%;font-size:15px}
+.pw-teaser:after{display:none}
+.pw-teaser:before{width:21%;left:12.5%}
+.pw-holiday .pw-find{margin-top:12px;min-height:46px}
+.pw-holiday .pw-choose{font-size:16px}
+.pw-next .pw-arrow{width:18px;height:18px}
+.pw-snow i:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.pw-snow{display:none}.pw-holiday .pw-arrow{transition:none}}
 
-/* Continuous sections and a clearer festive offer. */
-.pw-holiday-sale{font-size:16px!important;line-height:1.3;font-weight:800;color:#f5d38b;text-transform:uppercase;letter-spacing:.05em;margin:10px 0 2px!important}.pw-holiday-offer{margin-top:4px!important}.pw-holiday-product .pw-holiday-link{margin-top:14px}.pw-holiday+*{margin-block-start:0!important;padding-block-start:0!important}.pw-holiday+.pilloway-collections{padding-block:0!important;margin-block:0!important}.pw-holiday+.pilloway-collections .pilloway-collections__list{margin-block:0!important;gap:0!important}.pw-holiday-intro{min-height:280px}
-.pw-holiday-snow svg{left:var(--snow-x);width:var(--snow-size);opacity:var(--snow-opacity);animation-duration:var(--snow-duration);animation-delay:var(--snow-delay)}
-@keyframes pw-holiday-snow{from{transform:translate3d(0,-25px,0) rotate(0deg)}to{transform:translate3d(var(--snow-drift),900px,0) rotate(140deg)}}
-.pw-holiday-magic-pillow{position:absolute;z-index:2;right:25%;top:60px;width:100px;aspect-ratio:1;background:url('pilloway-holiday/products.webp') 0 0/300% 200% no-repeat;filter:drop-shadow(0 0 10px #f2d48a55);animation:pw-magic-pillow 6s ease-in-out infinite;pointer-events:none}
-@keyframes pw-magic-pillow{50%{transform:translate(9px,-7px) rotate(9deg)}}
-@media(max-width:760px){.pw-holiday-sale{font-size:12px!important;letter-spacing:.02em}.pw-holiday-intro{min-height:280px}.pw-holiday-magic-pillow{right:2%;top:193px;width:62px}.pw-holiday-product .pw-holiday-link{margin-top:12px}}
-@media(prefers-reduced-motion:reduce){.pw-holiday-magic-pillow{animation:none}}
-
-/* Touch layout: the illustration is in flow, never positioned against the whole banner. */
-.pw-holiday-mobile-scene{display:none}.pw-holiday-choose{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:44px;padding:9px 18px;border-radius:9px;background:#f1dba4;color:#173d2c!important;font-size:14px;font-weight:800;text-decoration:none!important;margin:8px 0 18px}.pw-holiday-choose:focus-visible{outline:2px solid #fff;outline-offset:3px}#pw-holiday-products{scroll-margin-top:24px}
-@media(max-width:760px){.pw-holiday-intro{width:100%;min-height:0;text-align:center}.pw-holiday h2{max-width:23ch;margin:0 auto;font-size:28px;line-height:1.15}.pw-holiday-santa,.pw-holiday-magic-pillow{display:none}.pw-holiday-mobile-scene{display:block;position:relative;width:100%;height:165px;margin:8px auto;background:url('pilloway-holiday/santa.webp') center/auto 100% no-repeat}.pw-holiday-mobile-scene:after{content:'';position:absolute;left:calc(50% + 50px);top:34px;width:65px;aspect-ratio:1;background:url('pilloway-holiday/products.webp') 0 0/300% 200% no-repeat;animation:pw-magic-pillow 6s ease-in-out infinite;pointer-events:none}.pw-holiday-intro>p{margin:7px 0}.pw-holiday-offer{justify-content:center}.pw-holiday-certificates{margin-bottom:3px}.pw-holiday-choose{margin:9px auto 16px;min-width:185px}.pw-holiday-products{gap:20px 14px}.pw-holiday-product:last-child{display:flex!important;grid-column:1/-1!important;width:70%;justify-self:center;text-align:center}.pw-holiday-product:last-child .pw-holiday-object{max-width:120px}.pw-holiday-product:last-child .pw-holiday-link{align-self:center}.pw-holiday-purpose{font-size:14px;line-height:1.35}}
-@media(max-width:359px){.pw-holiday h2{font-size:25px}.pw-holiday-mobile-scene{height:145px}.pw-holiday-mobile-scene:after{left:calc(50% + 40px);width:55px}.pw-holiday-purpose{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.pw-holiday-mobile-scene:after{animation:none}}
-
-/* Anchor the floating pillow above the open left palm in the character image. */
-@media(max-width:760px){.pw-holiday-mobile-scene{width:240px;max-width:100%;height:165px;background-size:auto 100%;background-position:center}.pw-holiday-mobile-scene:after{left:calc(50% - 95px);top:16px;width:62px;animation:pw-palm-pillow 6s ease-in-out infinite}}
-@media(max-width:359px){.pw-holiday-mobile-scene{height:145px;width:220px}.pw-holiday-mobile-scene:after{left:calc(50% - 84px);top:13px;width:54px}}
-@keyframes pw-palm-pillow{50%{transform:translateY(-4px) rotate(4deg)}}
-@media(prefers-reduced-motion:reduce){.pw-holiday-mobile-scene:after{animation:none}}
+@media(max-width:540px){.pw-teaser{padding:16px;text-align:center}.pw-teaser:before{display:block;position:static;transform:none;width:100px;margin:0 auto 5px}.pw-teaser strong{font-size:21px}.pw-teaser .pw-find{justify-content:center;width:100%}}

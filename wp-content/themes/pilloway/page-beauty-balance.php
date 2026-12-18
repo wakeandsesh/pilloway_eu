@@ -448,6 +448,7 @@ body.bb-landing .bb-product-selector .bb-product-color-link:hover .bb-product-ca
 <?php echo $beauty_balance_header_markup; ?>
 </header>
 <main id="wp--skip-link--target" class="bb-landing__main">
+<?php if (function_exists("pwq_banner")) pwq_banner(); ?>
 <?php if ( function_exists( 'pilloway_holiday_render' ) ) { echo pilloway_holiday_render(); } ?>
 <?php
 $beauty_balance_content = apply_filters('the_content', get_the_content());

@@ -1,0 +1,15 @@
+slug|pidbir-podushky|podbor-podushki|pillow-finder|dobor-poduszki|choisir-son-oreiller|kissenfinder
+title|Як обрати ортопедичну подушку|Как выбрать ортопедическую подушку|How to choose an orthopedic pillow|Jak wybrać poduszkę ortopedyczną|Comment choisir un oreiller orthopédique|Das richtige orthopädische Kissen finden
+years|років|лет|years|lat|ans|Jahre
+result|Ваш вибір|Ваш выбор|Your match|Twój wybór|Votre sélection|Deine Auswahl
+color|Оберіть колір|Выберите цвет|Choose a color|Wybierz kolor|Choisissez une couleur|Farbe wählen
+back|Назад|Назад|Back|Wstecz|Retour|Zurück
+reset|Почати спочатку|Начать заново|Start over|Zacznij od nowa|Recommencer|Neu starten
+buy|Додати до кошика|Добавить в корзину|Add to cart|Dodaj do koszyka|Ajouter au panier|In den Warenkorb
+error|Не вдалося додати. Перевірте товар за посиланням.|Не удалось добавить. Проверьте товар по ссылке.|Could not add this item. Check the product link.|Nie udało się dodać. Sprawdź stronę produktu.|Échec de l’ajout. Consultez la fiche produit.|Hinzufügen fehlgeschlagen. Bitte Produktseite prüfen.
+empty|Зараз немає в наявності|Сейчас нет в наличии|Currently unavailable|Obecnie niedostępne|Actuellement indisponible|Zurzeit nicht verfügbar
+faq|Часті запитання|Частые вопросы|Common questions|Częste pytania|Questions fréquentes|Häufige Fragen
+q|Як обрати розмір Family Dream?|Как выбрать размер Family Dream?|How do I size Family Dream?|Jak dobrać rozmiar Family Dream?|Comment choisir la taille Family Dream ?|Welche Family Dream Größe passt?
+q2|Для яких поз підходить Family Dream?|Для каких поз подходит Family Dream?|Which sleep positions is Family Dream designed for?|Do jakiej pozycji snu nadaje się Family Dream?|Dans quelle position dormir avec Family Dream ?|Für welche Schlafposition ist Family Dream gedacht?
+a2|Для сну на спині та на боці. М’яка піна Memory Foam повторює контури голови та шиї.|Для сна на спине и на боку. Мягкая пена Memory Foam повторяет контуры головы и шеи.|For back and side sleeping. Soft memory foam follows the contours of your head and neck.|Do spania na plecach i boku. Miękka pianka dopasowuje się do głowy i szyi.|Sur le dos ou le côté. La mousse à mémoire de forme épouse la tête et la nuque.|Für Rücken- und Seitenschlaf. Der weiche Memory-Schaum passt sich Kopf und Nacken an.
+clothes|Розмір одягу|Размер одежды|Clothing size|Rozmiar ubrania|Taille de vêtement|Kleidergröße
