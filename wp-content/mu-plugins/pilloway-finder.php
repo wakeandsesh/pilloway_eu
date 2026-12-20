@@ -34,3 +34,14 @@ add_action('wp_head',function(){
 require_once __DIR__.'/pw-finder/quiz.php';
 require_once __DIR__.'/pw-finder/pages.php';
 add_shortcode('pilloway_finder','pwq_render');
+
+// Metadata for the finder announcement only.
+add_action('wp_head',function(){
+    if(!is_singular('post') || defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('AIOSEO_VERSION')) return;
+    $id=get_queried_object_id();
+    if(!get_post_meta($id,'_pwn_article',true)) return;
+    $desc=get_the_excerpt($id);
+    echo '<meta name="description" content="'.esc_attr($desc).'">'.PHP_EOL;
+    $data=['@context'=>'https://schema.org','@type'=>'BlogPosting','headline'=>get_the_title($id),'description'=>$desc,'url'=>get_permalink($id),'inLanguage'=>get_bloginfo('language'),'image'=>get_the_post_thumbnail_url($id,'full'),'datePublished'=>get_the_date('c',$id),'dateModified'=>get_the_modified_date('c',$id),'author'=>['@type'=>'Organization','name'=>'Pilloway','url'=>home_url('/')]];
+    echo '<script type="application/ld+json">'.wp_json_encode($data,JSON_HEX_TAG).'</script>'.PHP_EOL;
+},9);
