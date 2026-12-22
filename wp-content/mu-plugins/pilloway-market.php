@@ -23,4 +23,4 @@ add_filter('pll_rel_hreflang_attributes', static function (array $alternates): a
         'de' => 'https://pilloway.eu/de/',
         'x-default' => 'https://pilloway.eu/en/',
     ];
-});
+}, 100);
