@@ -15,6 +15,11 @@ foreach (file(__DIR__.'/eu-catalog-labels.tsv', FILE_IGNORE_NEW_LINES) as $line)
     [$source,$en,$pl,$fr,$de] = explode('|',$line);
     $labels[$source] = compact('en','pl','fr','de');
 }
+$details=[];
+foreach (file(__DIR__.'/eu-catalog-details.tsv',FILE_IGNORE_NEW_LINES) as $line) {
+    [$source,$en,$pl,$fr,$de]=explode('|',$line);
+    $details[$source]=compact('en','pl','fr','de');
+}
 $tax = 'product_cat';
 $langs = ['uk','ru','en','pl','fr','de'];
 $existing = $products = $duplicates = [];
@@ -58,13 +63,7 @@ try {
             foreach ($langs as $target) {
                 $r = $d['terms'][$target==='ru'?$ruId:$source];
                 $name = $names[$target] ?? $r[1];
-                $fallback = [
-                    'en'=>"Compare the models, dimensions and cover options for your needs.",
-                    'pl'=>"Porównaj modele, rozmiary i materiały poszewek przed wyborem.",
-                    'fr'=>"Comparez les modèles, les dimensions et les matières des housses.",
-                    'de'=>"Vergleichen Sie Modelle, Maße und Bezugsmaterialien vor der Auswahl.",
-                ];
-                $description = isset($names[$target]) ? "$name. ".$fallback[$target] : $r[3];
+                $description = $details[$source][$target] ?? $r[3];
                 $key = 'pe-'.sanitize_title($name).'-'.$target;
                 $term = $existing[$source][$target] ?? $previousIds[$source][$target] ?? (get_term_by('slug',$key,$tax)->term_id ?? 0);
                 $before = $term ? get_term_link((int)$term,$tax) : '';
@@ -73,7 +72,7 @@ try {
                 $id = $ids[$source][$target] = (int)$saved['term_id'];
                 pll_set_term_language($id,$target);
                 update_term_meta($id,'_pilloway_seo_title',$name.' | Pilloway');
-                update_term_meta($id,'_pilloway_seo_description',isset($names[$target])?$description:$r[7]);
+                update_term_meta($id,'_pilloway_seo_description',isset($names[$target])?$name.'. '.$description:$r[7]);
                 $clean = sanitize_title(str_replace('™','',$name));
                 $path = ($target==='uk'?'':$target.'/').($parent ? basename($routes[$ids[$parent][$target]]['path']).'/' : '').$clean;
                 if ($target==='uk'||$target==='ru') $path=$uaRoutes[$target==='ru'?$ruId:$source]['path'];
